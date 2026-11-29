@@ -205,6 +205,7 @@ local function waylineMod() return rawget(_G, 'busQuest_wayline') end
 local function ticketsMod() return rawget(_G, 'busQuest_tickets') end
 local pushTickets -- (ticket machine state event) defined further down
 local ticketsShownActive = false
+local unhookEarthGpsMessage -- (BusQuest Messages) defined further down
 local clearWayline -- (WayLine) defined further down
 local function sightsMod() return rawget(_G, 'busQuest_sightseeing') end
 local function helperOn() local H = helperMod() return H and H.available() or false end
@@ -2953,6 +2954,7 @@ function M.onExtensionLoaded()
 end
 
 function M.onExtensionUnloaded()
+  pcall(unhookEarthGpsMessage)
   if job then pcall(saveTrip, true) end
   local a = api()
   if a then for _, h in ipairs(apiHandles) do pcall(a.off, h) end end
@@ -2962,8 +2964,31 @@ end
 -- the BusQuest Messages app is on screen (called by the app every few seconds)
 function M.toastAlive() toastSeen = toastClock end
 
+-- BeamNG.Earth's GPS says "Arrived: <stop>" (gps.lua, ui_message category 'beamngEarthGps') when you reach the stop
+-- BusQuest set as its destination. During a BusQuest job, with the Messages app on screen, that message is shown
+-- there too (BusQuest style, once) instead of as a grey box. Everything else, and everything outside a job, passes
+-- through unchanged; the original function is put back when BusQuest unloads.
+local uiMessageOrig = nil
+local function hookEarthGpsMessage()
+  if uiMessageOrig or type(rawget(_G, 'ui_message')) ~= 'function' then return end
+  local orig = rawget(_G, 'ui_message')
+  uiMessageOrig = orig
+  rawset(_G, 'ui_message', function(text, secs, category, ...)
+    if category == 'beamngEarthGps' and job and guihooks and toastClock - toastSeen < 6 and type(text) == 'string' then
+      toastId = toastId + 1
+      local okT = pcall(guihooks.trigger, 'BusQuestToast', { id = toastId, text = text, secs = secs or 5, kind = 'route' })
+      if okT then return end
+    end
+    return orig(text, secs, category, ...)
+  end)
+end
+unhookEarthGpsMessage = function()
+  if uiMessageOrig then rawset(_G, 'ui_message', uiMessageOrig) uiMessageOrig = nil end
+end
+
 function M.onUpdate(dtReal, dtSim)
   toastClock = toastClock + (dtReal or 0)
+  if not uiMessageOrig then pcall(hookEarthGpsMessage) end
   hookEarth()
   local SE = seatsMod()
   if SE then pcall(SE.tick, dtReal) end

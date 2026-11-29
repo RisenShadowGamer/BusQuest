@@ -17,6 +17,7 @@ Built and checked with automated simulations; **not yet tested in game**. The ve
 - BusQuest Messages UI App: BusQuest's messages as styled cards (colour and icon per kind: stop, route, note, info, good). Without the app, BeamNG's normal messages are used.
 
 ### Improved
+- During a BusQuest job, BeamNG.Earth's GPS "Arrived: <stop>" message also shows in the BusQuest Messages app instead of a grey box (only with the app on screen; outside jobs nothing changes).
 - Each BusQuest message is shown once (it appeared twice: BeamNG's message and BeamNG.Earth's notification).
 - Passenger queue processing.
 - Passenger destination tracking.
