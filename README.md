@@ -6,7 +6,7 @@
 
 <p align="center">
   A bus career for <b>BeamNG.drive</b> — real bus lines, real stops and real roads, anywhere in the world on <b>BeamNG.Earth</b>.<br>
-  Created by <b>Shadow</b> · Current version <b>1.9.10</b> · <b>Early beta</b><br>
+  Created by <b>Shadow</b> · Current version <b>1.10.0</b> · <b>Early beta</b><br>
   <i>Made with help of AI</i>
 </p>
 
@@ -36,8 +36,8 @@ BusQuest turns BeamNG.drive into a bus-driving career built around **driving wel
 - **No money grind**: there's no garage and no cash economy.
 - **Worldwide**: search any town or city and travel there. **Your career stays the same** wherever you go.
 - **Works on other maps too**: local routes on any map's roads.
-- **Realistic tickets (optional, unreleased)**: passengers ask for a stop, you issue or reject each ticket in the **BusQuest Ticket Machine** app, one passenger at a time, and they get off at their stop. The default passenger system stays the default. Not yet tested in game; see [CHANGELOG.md](CHANGELOG.md).
-- **BusQuest Messages (unreleased)**: BusQuest's messages as styled cards in their own app, colour-coded for stops, route, warnings and good news.
+- **Realistic tickets (optional)**: passengers ask for a stop, you issue or reject each ticket in the **BusQuest Ticket Machine** app, one passenger at a time, and they get off at their stop. The default passenger system stays the default.
+- **BusQuest Messages**: BusQuest's messages as styled cards in their own app, colour-coded for stops, route, warnings and good news.
 - **Optional extras** (separate mods, not included):
   - The **Marcopolo Paradiso G8 1800 DD** tour bus.
   - **WayLine** destination signs and stop announcements.
@@ -54,8 +54,8 @@ BusQuest only builds routes on roads that exist in the loaded map. It never inve
 
 ## Installation
 
-1. Download **[BusQuest_release_v1.9.10.zip](download/BusQuest_release_v1.9.10.zip)** (click it, then the download button) and unzip it. It contains the mod zip, the BusQuest helper and the guides.
-2. Put `BusQuest_Tours_Routes_Challenges_v1.9.10.zip` **as it is** (don't unzip it) into your BeamNG mods folder:
+1. Download **[BusQuest_release_v1.10.0.zip](download/BusQuest_release_v1.10.0.zip)** (click it, then the download button) and unzip it. It contains the mod zip, the BusQuest helper and the guides.
+2. Put `BusQuest_Tours_Routes_Challenges_v1.10.0.zip` **as it is** (don't unzip it) into your BeamNG mods folder:
    `%LOCALAPPDATA%\BeamNG\BeamNG.drive\current\mods\`
 3. Start BeamNG.drive and add the **BusQuest Phone** app from the UI Apps menu.
 4. **Recommended:** set up the BusQuest helper so you get real bus lines and the worldwide search. See below.
@@ -94,7 +94,7 @@ mod/                 the BeamNG mod (zip the contents of this folder to install 
 helper/              the BusQuest helper (Python, standard library only; run by BeamNG.Earth)
 docs/
   GUIDE.md           player guide (README.md inside the release download)
-CHANGELOG.md         changes per version (and what is still unreleased)
+CHANGELOG.md         changes per version
   INSTALL.md         installation guide
   PROJECT_PLAN.md    development log: every version, what changed and how it was tested
 ```
