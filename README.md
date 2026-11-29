@@ -6,7 +6,8 @@
 
 <p align="center">
   A bus career for <b>BeamNG.drive</b> — real bus lines, real stops and real roads, anywhere in the world on <b>BeamNG.Earth</b>.<br>
-  Created by <b>Shadow</b> · Current version <b>1.9.9</b> · <b>Early beta</b>
+  Created by <b>Shadow</b> · Current version <b>1.9.9</b> · <b>Early beta</b><br>
+  <i>Made with help of AI</i>
 </p>
 
 ---
@@ -102,7 +103,7 @@ BusQuest is an early beta. Each version is checked with scripted simulations of 
 
 ## Credits and data
 
-- **BusQuest**: created by **Shadow**, developed with the help of **Claude** (Anthropic's AI).
+- **BusQuest**: created by **Shadow**. Made with help of AI: the code was written with **Claude** (Anthropic's AI).
 - **Map and place data**: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), via [Photon](https://photon.komoot.io) by komoot and the [Overpass API](https://overpass-api.de).
 - **Norwegian bus lines**: [Entur](https://developer.entur.org) (NLOD licence).
 - **World town list**: [Natural Earth](https://www.naturalearthdata.com) (public domain).
