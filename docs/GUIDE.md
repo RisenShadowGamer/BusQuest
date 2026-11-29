@@ -1,4 +1,4 @@
-# BusQuest: Tours, Routes & Challenges — v1.9.10
+# BusQuest: Tours, Routes & Challenges — v1.10.0
 *Created by Shadow* · a bus career for BeamNG.drive
 
 A bus career for BeamNG.drive on **BeamNG.Earth**. You drive buses on real roads with real bus stops, and take on famous difficult roads all over the world. Everything is controlled from the in-game **BusQuest Phone**.
@@ -112,7 +112,7 @@ With WayLine installed:
 
 BusQuest uses only WayLine's documented interface (its WAYLINE_API.md, vehicle controller API). Stops are sent without map positions on purpose: BusQuest decides which stop is next, so WayLine can't run one stop ahead. Its ETA is then WayLine's planned estimate, not a live one.
 
-## Optional: Realistic tickets (new, not yet tested in game)
+## Optional: Realistic tickets (new in 1.10.0)
 **Settings › Passenger system** has two choices. **Default** is the passenger system as always (and stays the default). **Realistic tickets** works like this on City Bus and Bus Tour jobs:
 1. Add the **BusQuest Ticket Machine** app from the UI Apps menu (it opens bottom right; move and resize it like any app).
 2. Stop at a bus stop and open the doors. First, the passengers whose ticket is for this stop get off.
@@ -129,7 +129,7 @@ Good to know:
 - A saved ticketed trip keeps every passenger with their ticket. Passengers still queuing without a ticket when you save stay at the stop.
 - With WayLine, WayLine still shows the line and announces the stops; the Ticket Machine only handles passengers.
 
-## Optional: BusQuest Messages (new)
+## Optional: BusQuest Messages (new in 1.10.0)
 Add the **BusQuest Messages** app from the UI Apps menu and BusQuest's messages ("Stopped at …", "Doors closed …", level-ups, warnings) appear there as BusQuest-style cards: orange for stops, blue-green for the route, amber for warnings, green for good news. During a BusQuest job, BeamNG.Earth's GPS "Arrived: <stop>" message shows there too. Click one to close it. It opens near the top of the screen; move and resize it like any app. Without the app you get BeamNG's normal messages, as before.
 
 ## Trip report, money and career

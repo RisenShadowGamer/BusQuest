@@ -2,9 +2,9 @@
 
 All notable changes to BusQuest. The full development history, with how each version was tested, is in `docs/PROJECT_PLAN.md`.
 
-## [Unreleased]
+## [1.10.0] - 2026-11-29
 
-Built and checked with automated simulations; **not yet tested in game**. The version number stays 1.9.10 until it has been.
+Checked with automated simulations; early test builds have been run in game by the author. Please report anything odd as a GitHub issue.
 
 ### Added
 - Optional realistic passenger ticketing mode (BusQuest Phone › Settings › Passenger system › Realistic tickets).
