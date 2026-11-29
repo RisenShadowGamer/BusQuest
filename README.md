@@ -6,7 +6,7 @@
 
 <p align="center">
   A bus career for <b>BeamNG.drive</b> — real bus lines, real stops and real roads, anywhere in the world on <b>BeamNG.Earth</b>.<br>
-  Created by <b>Shadow</b> · Current version <b>1.10.3</b> · <b>Early beta</b><br>
+  Created by <b>Shadow</b> · Current version <b>1.10.4</b> · <b>Early beta</b><br>
   <i>Made with help of AI</i>
 </p>
 
@@ -27,6 +27,8 @@ BusQuest turns BeamNG.drive into a bus-driving career built around **driving wel
 - **Bus Challenge**: 12 famous difficult roads, for example Lysevegen, Trollstigen, Stelvio, Sa Calobra and the Kotor serpentine. There's no time limit; you just have to get through.
 - **Stop procedure**: stop in the marker, open the doors, passengers get off and on with a boarding countdown, then close the doors and drive on.
 - **Destination sign**: the bus's own sign shows the line number and name (for example "403B Simcoe") while you drive a job.
+- **Your bus, your look**: the next bus keeps the paint, plates and parts you gave the last one.
+- **Stops on your side**: stops mapped across the road are moved to the side you drive on.
 - **Visible passengers**: on BeamNG 0.40+, passengers sit in the seats and add their real weight.
 - **Driver career**:
   - **Levels**: Driver Levels 1–50.
@@ -55,8 +57,8 @@ BusQuest only builds routes on roads that exist in the loaded map. It never inve
 
 ## Installation
 
-1. Download **[BusQuest_release_v1.10.3.zip](download/BusQuest_release_v1.10.3.zip)** (click it, then the download button) and unzip it. It contains the mod zip, the BusQuest helper and the guides.
-2. Put `BusQuest_Tours_Routes_Challenges_v1.10.3.zip` **as it is** (don't unzip it) into your BeamNG mods folder:
+1. Download **[BusQuest_release_v1.10.4.zip](download/BusQuest_release_v1.10.4.zip)** (click it, then the download button) and unzip it. It contains the mod zip, the BusQuest helper and the guides.
+2. Put `BusQuest_Tours_Routes_Challenges_v1.10.4.zip` **as it is** (don't unzip it) into your BeamNG mods folder:
    `%LOCALAPPDATA%\BeamNG\BeamNG.drive\current\mods\`
 3. Start BeamNG.drive and add the **BusQuest Phone** app from the UI Apps menu.
 4. **Recommended:** set up the BusQuest helper so you get real bus lines and the worldwide search. See below.

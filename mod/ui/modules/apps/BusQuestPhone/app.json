@@ -1,7 +1,7 @@
 {
   "name": "BusQuest Phone",
   "author": "Shadow",
-  "version": "1.10.3",
+  "version": "1.10.4",
   "description": "BusQuest: Tours, Routes & Challenges — bus career phone (needs BeamNG.Earth for the real routes)",
   "directive": "busQuestPhone",
   "domElement": "<bus-quest-phone></bus-quest-phone>",

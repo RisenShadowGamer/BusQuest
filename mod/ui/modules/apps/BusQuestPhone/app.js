@@ -859,6 +859,12 @@ angular.module('beamng.apps')
           <input type="checkbox" ng-model="s.settings.seatPassengers" ng-change="set('seatPassengers', s.settings.seatPassengers)"></label>
         <label class="row"><span>Destination sign shows the line <small class="muted">(number + name on the bus's own sign)</small></span>
           <input type="checkbox" ng-model="s.settings.busSign" ng-change="set('busSign', s.settings.busSign)"></label>
+        <label class="row"><span>Next bus keeps my paint and plates <small class="muted">(the look you gave the last bus)</small></span>
+          <input type="checkbox" ng-model="s.settings.keepBusLook" ng-change="set('keepBusLook', s.settings.keepBusLook)"></label>
+        <div class="row" ng-if="s.busLookSaved"><span class="muted">A bus look is saved.</span>
+          <button class="bbp-btn" ng-click="lua('busQuest.forgetBusLook(); busQuest.requestState()')">Forget it</button></div>
+        <label class="row"><span>Stops on my side of the road <small class="muted">(moves stops mapped across the road)</small></span>
+          <input type="checkbox" ng-model="s.settings.stopSide" ng-change="set('stopSide', s.settings.stopSide)"></label>
         <div ng-if="s.wayline.installed">
           <label class="row"><span>WayLine signs &amp; announcements <small class="muted">(line, destination, stops)</small></span>
             <input type="checkbox" ng-model="s.settings.wayline" ng-change="set('wayline', s.settings.wayline)"></label>

@@ -2,6 +2,14 @@
 
 All notable changes to BusQuest. The full development history, with how each version was tested, is in `docs/PROJECT_PLAN.md`.
 
+## [1.10.4] - 2026-11-29
+Reported and suggested by RallyCanada9WRX.
+### Fixed
+- The destination sign went back to "Not in service" when you changed the bus's configuration, paint or plates during a route. BusQuest now sends the line again after the bus reloads (WayLine gets its route again too).
+- Stops on the other side of the road. Some lines are mapped with the stops of both directions, or with the stop in the middle of the road. When you get near a stop, BusQuest now checks it against the road and moves it to your side for the way you are driving (left side in countries that drive on the left). One-way roads are left as mapped. Can be switched off in Settings.
+### Added
+- The next bus keeps your look: when a job ends, the bus's paint, plates and parts are saved, and the next bus of the same kind is spawned with them. Switch it off, or forget the saved look, in BusQuest Phone › Settings.
+
 ## [1.10.3] - 2026-11-29
 ### Added
 - The bus's own destination sign shows the line during City Bus jobs and tours: the line number and a short name, for example "403B Simcoe", instead of "NOT IN SERVICE". Long line names ("Oshawa Centre => Durham College") show the destination instead. When the job ends the sign goes back to "Not in service". It can be switched off in BusQuest Phone › Settings. Suggested by RallyCanada9WRX.

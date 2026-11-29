@@ -9,7 +9,7 @@ M.dependencies = { 'busQuest_tripState', 'busQuest_distance', 'busQuest_cityRout
   'busQuest_startLocations', 'busQuest_localRoutes', 'busQuest_mapAdapter', 'busQuest_regionalRoutes',
   'busQuest_helper', 'busQuest_sightseeing', 'busQuest_driverSkill', 'busQuest_tourBuses', 'busQuest_career', 'busQuest_seats' }
 
-local VERSION = '1.10.3'
+local VERSION = '1.10.4'
 local LOG = 'busQuest'
 local STATS_FILE = '/settings/busQuest/stats.json'
 local SETTINGS_FILE = '/settings/busQuest/settings.json'
@@ -54,6 +54,8 @@ local defaultSettings = {
   welcomeDone = false,
   seatPassengers = true,     -- show the passengers sitting in the bus (BeamNG 0.40+ seat system; real weight)
   busSign = true,            -- the bus's own destination sign shows the line (number + name) during a job (v1.10.3)
+  keepBusLook = true,        -- the next job's bus keeps the paint, plates and parts you gave the last one (v1.10.4)
+  stopSide = true,           -- a stop mapped on the other side of the road is moved to your side (v1.10.4)
   wayline = true,            -- WayLine installed (separate mod): send it the line, destination and stops (busQuest/wayline.lua)
   waylineBus = true,         -- WayLine installed: the normal city bus is WayLine's "City (WayLine)" config (signs fitted)
   vipCharter = false,        -- Bus Tour / Scenic as a VIP charter (unlocks at level 20 with 600+ reputation)
@@ -890,7 +892,7 @@ local function busRoadSpot(pos, toward, maxM)
     local r = tonumber(n.radius) or 0
     if n.pos and r >= minR and math.abs(n.pos.x - pos.x) < box and math.abs(n.pos.y - pos.y) < box then
       local linked = false
-      for other in pairs(type(n.links) == 'table' and n.links or {}) do
+      for other, edge in pairs(type(n.links) == 'table' and n.links or {}) do
         local o = nodes[other]
         local ro = o and tonumber(o.radius) or 0
         if o and o.pos and ro >= minR then
@@ -905,7 +907,7 @@ local function busRoadSpot(pos, toward, maxM)
             if d < bestD then
               bestD = d
               best = { pos = vec3(px, py, n.pos.z + (o.pos.z - n.pos.z) * t), dir = vec3(bx, by, 0):normalized(), d = d,
-                radius = r + (ro - r) * t }
+                radius = r + (ro - r) * t, oneWay = type(edge) == 'table' and edge.oneWay and true or false }
             end
           end
         end
@@ -950,6 +952,74 @@ local function faceNextStop(a, veh, target, atPos, maxM)
   return spot
 end
 
+-- ---------------------------------------------------------------- stops on your side of the road (v1.10.4)
+-- Real stops come from OpenStreetMap / Entur. Some lines list the stops of both directions (older mapping), and some
+-- stop points lie on the middle of the road, so the marker could be on the other side. When you get near a stop,
+-- BusQuest finds the road it is on (BeamNG's road map), and if the stop is on the side you don't drive on for your
+-- direction of travel, it is mirrored across the road; a stop in the middle of the road is moved to your side.
+-- Countries that drive on the left: the stop belongs on the left there.
+local LEFT_TRAFFIC = {}
+for _, c in ipairs({ 'United Kingdom', 'UK', 'Ireland', 'Japan', 'Australia', 'New Zealand', 'India', 'South Africa',
+  'Indonesia', 'Malaysia', 'Singapore', 'Thailand', 'Hong Kong', 'Macau', 'Pakistan', 'Bangladesh', 'Sri Lanka', 'Nepal',
+  'Kenya', 'Uganda', 'Tanzania', 'Zambia', 'Zimbabwe', 'Botswana', 'Namibia', 'Mozambique', 'Malawi', 'Lesotho',
+  'Eswatini', 'Mauritius', 'Cyprus', 'Malta', 'Jamaica', 'Trinidad and Tobago', 'Barbados', 'Bahamas', 'Guyana',
+  'Suriname', 'Fiji', 'Papua New Guinea', 'Brunei', 'Bhutan', 'Timor-Leste', 'Isle of Man', 'Jersey', 'Guernsey' }) do
+  LEFT_TRAFFIC[c:lower()] = true
+end
+local function drivesLeft()
+  local L = locationMod and locationMod()
+  local ok, loc = pcall(function() return L and L.get() end)
+  local c = ok and type(loc) == 'table' and loc.country
+  return type(c) == 'string' and LEFT_TRAFFIC[c:lower()] or false
+end
+M._drivesLeft = drivesLeft
+
+local function fixStopSide(a, i)
+  local st = job and job.stops[i]
+  if not st or st.sideChecked then return end
+  st.sideChecked = true
+  local pos = gamePos(a, st.lat, st.lon, 0)
+  if not pos then return end
+  local prev, nxt = job.stops[i - 1], job.stops[i + 1]
+  local pp = prev and gamePos(a, prev.lat, prev.lon, 0)
+  local np = nxt and gamePos(a, nxt.lat, nxt.lon, 0)
+  local travel = (pp and np and (np - pp)) or (np and (np - pos)) or (pp and (pos - pp))
+  if not travel then return end
+  travel = vec3(travel.x, travel.y, 0)
+  if travel:length() < 5 then return end
+  travel = travel:normalized()
+  local spot = busRoadSpot(pos, pos + travel * 60, 30)
+  if not spot or not spot.dir or spot.oneWay then return end -- a one-way carriageway: leave it as mapped
+  local dir = spot.dir
+  local lx, ly = pos.x - spot.pos.x, pos.y - spot.pos.y
+  local left = dir.x * ly - dir.y * lx > 0          -- the stop is left of your direction of travel
+  local wantLeft = drivesLeft()
+  local newX, newY
+  if spot.d < 1.5 then -- in the middle of the road: to your side, about half the road's width out
+    local off = math.min(math.max((spot.radius or 3) * 0.6, 2), 4)
+    local sx, sy = dir.y, -dir.x                     -- right of travel
+    if wantLeft then sx, sy = -sx, -sy end
+    newX, newY = spot.pos.x + sx * off, spot.pos.y + sy * off
+  elseif left ~= wantLeft and spot.d <= 25 then
+    newX, newY = spot.pos.x - lx, spot.pos.y - ly
+  else
+    return
+  end
+  -- back to lat/lon: the local map scale from two nearby points
+  local e = 1e-4
+  local pa, pb = gamePos(a, st.lat + e, st.lon, 0), gamePos(a, st.lat, st.lon + e, 0)
+  if not pa or not pb then return end
+  local ax, ay, bx, by = pa.x - pos.x, pa.y - pos.y, pb.x - pos.x, pb.y - pos.y
+  local det = ax * by - ay * bx
+  if math.abs(det) < 1e-9 then return end
+  local dx, dy = newX - pos.x, newY - pos.y
+  local u = (dx * by - dy * bx) / det
+  local v = (ax * dy - ay * dx) / det
+  st.lat, st.lon = st.lat + u * e, st.lon + v * e
+  st.sideMoved = true
+end
+M._fixStopSide = function(i) local a = api() return fixStopSide(a, i) end -- tests
+
 -- the stop the bus should face when a job starts (or resumes)
 local function startTarget()
   if job.resumed then return job.stops[job.idx] end
@@ -974,6 +1044,64 @@ local function settleInPlace(a, veh)
   if spawn and spawn.safeTeleport then spawn.safeTeleport(veh, p, rot) else veh:setPositionRotation(p.x, p.y, p.z, rot.x, rot.y, rot.z, rot.w) end
 end
 
+-- ---------------------------------------------------------------- the bus keeps its look between jobs (v1.10.4)
+-- When a job ends, the bus's current configuration (parts, tuning and paints: BeamNG's
+-- core_vehicle_manager.getVehicleData(id).config, the same table a .pc file holds) is kept in the settings, for the
+-- same bus model and chosen configuration. The next bus BusQuest spawns of that kind is spawned from it.
+local LOOK_FILE = '/settings/busQuest/busLook.json'
+local busLook -- false = none saved; nil = not read yet
+local function getLook()
+  if busLook == nil then
+    local t = readJson(LOOK_FILE)
+    busLook = type(t) == 'table' and type(t.config) == 'table' and t or false
+  end
+  return busLook or nil
+end
+local function setLook(t)
+  busLook = t or false
+  pcall(jsonWriteFile, LOOK_FILE, t or { cleared = true }, true) -- an empty record reads as "none saved"
+end
+local function lookBase(cfg) return type(cfg) == 'string' and cfg or '' end
+local function captureBusLook()
+  if not settings.keepBusLook or not job or not job.lookOurs or not job.busId then return false end
+  local VM = rawget(_G, 'core_vehicle_manager')
+  if not VM or type(VM.getVehicleData) ~= 'function' then return false end
+  local okV, veh = pcall(function() return be:getObjectByID(job.busId) end)
+  if not okV or not veh then return false end
+  local okD, vd = pcall(VM.getVehicleData, job.busId)
+  if not okD or type(vd) ~= 'table' or type(vd.config) ~= 'table' or type(vd.config.parts) ~= 'table' then return false end
+  local B = busControls()
+  local model = (B and B.modelOf(veh)) or job.busModel
+  local wantModel, wantCfg = jobBus(job.mode)
+  if model ~= wantModel then return false end
+  local okC, cfg = pcall(deepcopy, vd.config)
+  if not okC or type(cfg) ~= 'table' then return false end
+  local look = { model = model, base = lookBase(wantCfg), config = cfg }
+  local V = rawget(_G, 'core_vehicles')
+  if V and type(V.getVehicleLicenseText) == 'function' then
+    local okP, plate = pcall(V.getVehicleLicenseText, veh)
+    if okP and type(plate) == 'string' and plate ~= '' then look.plate = plate end
+  end
+  setLook(look)
+  return true
+end
+-- the kept look for this model + chosen configuration, as spawn options (or nil)
+local function busLookFor(model, cfg)
+  local L = getLook()
+  if not settings.keepBusLook or type(L) ~= 'table' or L.model ~= model or L.base ~= lookBase(cfg) or type(L.config) ~= 'table' then return nil end
+  local okC, c = pcall(deepcopy, L.config)
+  if not okC or type(c) ~= 'table' or type(c.parts) ~= 'table' then return nil end
+  local S = seatsMod()
+  if S and settings.seatPassengers and model == 'citybus' and type(S.CITYBUS_SEATS) == 'table' then
+    for _, id in ipairs(S.CITYBUS_SEATS) do
+      if c.parts['seat_occupant_' .. id] == nil or c.parts['seat_occupant_' .. id] == '' then c.parts['seat_occupant_' .. id] = 'occupant_generic' end
+    end
+  end
+  return c, L.plate
+end
+function M.forgetBusLook() setLook(nil) msg('The saved bus look is cleared: the next bus is the normal one.', 4) end
+M._captureBusLook, M._busLookFor = captureBusLook, busLookFor -- tests
+
 local function spawnBus(model, config)
   model = model or settings.busModel
   local opts = {}
@@ -985,6 +1113,8 @@ local function spawnBus(model, config)
     local okC, full = pcall(S.citybusConfig, type(opts.config) == 'string' and opts.config or '')
     if okC and full then opts.config = full end
   end
+  local lookCfg, plate = busLookFor(model, config)
+  if lookCfg then opts.config = lookCfg if plate then opts.licenseText = plate end end
   local cur = playerVeh()
   local veh
   if cur then
@@ -1030,6 +1160,8 @@ local function swapToBus(a)
     local okC, full = pcall(SE.citybusConfig, wantCfg or settings.busConfig or '')
     if okC and full then opts.config = full end
   end
+  local lookCfg, plate = busLookFor(wantModel, wantCfg)
+  if lookCfg then opts.config = lookCfg if plate then opts.licenseText = plate end end
   local B = busControls()
   storedCar = { id = car:getID(), model = B and B.modelOf(car) or '?', stop = job.stops[job.idx].name }
   local hid = pcall(function() car:setActive(0) end) -- store: hidden, no collisions
@@ -1042,6 +1174,7 @@ local function swapToBus(a)
     return false
   end
   job.busId = bus:getID()
+  job.lookOurs = true
   if SE then pcall(SE.watchSeat, job.busId) end
   job.ownVehicle = false
   job.busModel = (B and B.modelOf(bus)) or wantModel
@@ -1330,6 +1463,7 @@ local function updateJob(dt, a)
     end
     if not okS or not veh then msg('Could not spawn the bus (' .. tostring(wantModel) .. ').') job = nil clearTrip() return end
     job.busId = veh:getID()
+    job.lookOurs = true
     job.phase, job.phaseT = 'orienting', 0
     return
   end
@@ -1415,6 +1549,10 @@ local function updateJob(dt, a)
 
   local stop = job.stops[job.idx]
   job.dist = hav(p.lat, p.lon, stop.lat, stop.lon)
+  if settings.stopSide and job.mode == 'city' and not stop.sideChecked and job.dist < 350 then
+    pcall(fixStopSide, a, job.idx)
+    job.dist = hav(p.lat, p.lon, stop.lat, stop.lon)
+  end
   -- driver skill: only while in service (in the bus, past the drive to the first stop in your own vehicle)
   local DS = skillMod()
   if DS and job.skill and job.phase == 'driving' then
@@ -1932,7 +2070,18 @@ local function clearSign()
 end
 M._signText = signText -- tests
 
+-- Changing the bus's configuration, paint or plates in BeamNG respawns the vehicle (same id): its vehicle Lua starts
+-- again and the sign falls back to "Not in service", WayLine forgets the route. Send both again (v1.10.4).
+local function busReloaded(vid)
+  if not job or not job.busId or vid ~= job.busId then return end
+  job.signBus, job.signWait = nil, 1.0
+  job.wlBus, job.wlWait = nil, 1.5
+end
+function M.onVehicleSpawned(vid) pcall(busReloaded, vid) end
+function M.onVehicleResetted(vid) pcall(busReloaded, vid) end
+
 clearWayline = function()
+  pcall(captureBusLook)
   pcall(clearSign)
   local W = waylineMod()
   if not W or not job or not job.wlBus then return end
@@ -2904,6 +3053,7 @@ local function buildState()
   local cb = cityBusState()
   local s = {
     city = cb and cb.cityName or '', earthOk = a ~= nil, earthMsg = earthMsg, location = locationState(), welcome = welcomeState(),
+    busLookSaved = (function() local ok, L = pcall(getLook) return ok and L ~= nil end)(),
     wayline = { installed = (function() local W = waylineMod() local ok, r = pcall(function() return W and W.installed() end) return ok and r or false end)() },
     cityBus = cb, tour = tourState(), challenge = challengeState(), routes = cb and cb.routes or {}, stats = stats, settings = settings, summary = lastSummary, scenic = scenicState(),
     achievements = achievementsMod() and achievementsMod().uiState(stats, stats.damageTracked == true) or nil,

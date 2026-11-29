@@ -1,4 +1,4 @@
-# BusQuest: Tours, Routes & Challenges — v1.10.3
+# BusQuest: Tours, Routes & Challenges — v1.10.4
 *Created by Shadow* · a bus career for BeamNG.drive
 
 A bus career for BeamNG.drive on **BeamNG.Earth**. You drive buses on real roads with real bus stops, and take on famous difficult roads all over the world. Everything is controlled from the in-game **BusQuest Phone**.
@@ -101,6 +101,12 @@ While the Marcopolo is selected but not installed, the normal bus is used and th
 
 ## Destination sign
 During City Bus jobs and tours the bus's own destination sign shows the line number and a short name (for example "403B Simcoe"); long line names show the destination instead. At the end of the job it goes back to "Not in service". Switch it off in **Settings › Destination sign shows the line**. This uses the same game event BeamNG's own bus routes use; if a bus's sign doesn't react, nothing else changes.
+
+## Your bus keeps its look
+When a job ends, BusQuest saves the bus's paint, plates and parts, and the next bus of the same kind is spawned with them. Switch it off, or press **Forget it**, in **Settings › Next bus keeps my paint and plates**. If you change the bus's configuration, paint or plates during a route, the destination sign gets the line again after the bus reloads.
+
+## Stops on your side of the road
+Some bus lines in OpenStreetMap list the stops of both directions, or put the stop in the middle of the road. When you get near a stop on a City Bus job, BusQuest moves it to your side of the road for the way you are driving (the left side in countries that drive on the left). One-way roads are left as they are. Switch it off in **Settings › Stops on my side of the road**.
 
 ## Optional: WayLine signs and announcements
 BusQuest works with **WayLine** (Bus Display Controller 2, by Sanedish, BeamNG resource 39500): destination signs, cabin screens and stop announcements. WayLine is a separate mod and **not included in BusQuest**; without it nothing changes.
