@@ -9,7 +9,7 @@ M.dependencies = { 'busQuest_tripState', 'busQuest_distance', 'busQuest_cityRout
   'busQuest_startLocations', 'busQuest_localRoutes', 'busQuest_mapAdapter', 'busQuest_regionalRoutes',
   'busQuest_helper', 'busQuest_sightseeing', 'busQuest_driverSkill', 'busQuest_tourBuses', 'busQuest_career', 'busQuest_seats' }
 
-local VERSION = '1.10.2'
+local VERSION = '1.10.3'
 local LOG = 'busQuest'
 local STATS_FILE = '/settings/busQuest/stats.json'
 local SETTINGS_FILE = '/settings/busQuest/settings.json'
@@ -53,6 +53,7 @@ local defaultSettings = {
   doorBrake = true,          -- hold the parking brake while the passenger doors are open (released when they close)
   welcomeDone = false,
   seatPassengers = true,     -- show the passengers sitting in the bus (BeamNG 0.40+ seat system; real weight)
+  busSign = true,            -- the bus's own destination sign shows the line (number + name) during a job (v1.10.3)
   wayline = true,            -- WayLine installed (separate mod): send it the line, destination and stops (busQuest/wayline.lua)
   waylineBus = true,         -- WayLine installed: the normal city bus is WayLine's "City (WayLine)" config (signs fitted)
   vipCharter = false,        -- Bus Tour / Scenic as a VIP charter (unlocks at level 20 with 600+ reputation)
@@ -1883,7 +1884,56 @@ local function syncWayline(dt)
   end
 end
 
+-- ---------------------------------------------------------------- the bus's own destination sign (v1.10.3)
+-- BeamNG's bus routes set the sign by sending the bus the game event 'bus_setLineInfo' {routeID, direction,
+-- routeColor} (the fields of BeamNG's *.buslines.json); the stock bus controller turns it into the sign
+-- ('bus_onRouteChange'). BusQuest sends the same event to the bus it drives: number + a short name.
+local function signText(j)
+  local r = j.route or {}
+  local ref = tostring(r.ref or '')
+  if ref == '?' or ref == 'L' then ref = '' end
+  local function short(t)
+    if type(t) ~= 'string' then return nil end
+    t = t:gsub('^%s+', ''):gsub('%s+$', '')
+    if ref ~= '' then -- "403B Simcoe" -> "Simcoe"
+      local esc = ref:gsub('(%W)', '%%%1')
+      t = t:gsub('^' .. esc .. '%s*[%-:·]?%s*', '')
+    end
+    if t == '' or #t > 26 or t:find('→', 1, true) or t:find('=>', 1, true) or t:find(' - ', 1, true) or t:find(':', 1, true) then return nil end
+    return t
+  end
+  local last = j.stops and j.stops[#j.stops]
+  local dest = (j.stops and j.stops[1] and j.stops[1].headsign) or r.destination or (last and last.name) or ''
+  local text = short(r.name) or short(dest) or tostring(dest):sub(1, 26)
+  local col = type(r.color) == 'string' and r.color:match('^#%x%x%x%x%x%x$') and r.color or nil
+  return ref, text, col
+end
+local function sendSign(veh, routeID, direction, color)
+  local lua = ("if controller and controller.onGameplayEvent then controller.onGameplayEvent('bus_setLineInfo', {routeID = %q, direction = %q%s}) end")
+    :format(tostring(routeID or ''), tostring(direction or ''), color and (', routeColor = %q'):format(color) or '')
+  return pcall(function() veh:queueLuaCommand(lua) end)
+end
+local function syncSign(dt)
+  if not settings.busSign or not job or not job.busId or job.mode == 'challenge' then return end
+  if job.signBus == job.busId then return end
+  job.signWait = (job.signWait or 1.5) - dt -- a just spawned bus: its vehicle Lua starts after the spawn
+  if job.signWait > 0 then return end
+  local okV, veh = pcall(function() return be:getObjectByID(job.busId) end)
+  if not okV or not veh then return end
+  local ref, text, col = signText(job)
+  sendSign(veh, ref, text, col)
+  job.signBus, job.signWait = job.busId, nil
+end
+local function clearSign()
+  if not job or not job.signBus then return end
+  local okV, veh = pcall(function() return be:getObjectByID(job.signBus) end)
+  if okV and veh then sendSign(veh, '', 'Not in service') end
+  job.signBus = nil
+end
+M._signText = signText -- tests
+
 clearWayline = function()
+  pcall(clearSign)
   local W = waylineMod()
   if not W or not job or not job.wlBus then return end
   local okV, veh = pcall(function() return be:getObjectByID(job.wlBus) end)
@@ -1894,6 +1944,7 @@ end
 local function sampleData(dt)
   if not job or job.phase ~= 'driving' then return end
   pcall(syncWayline, dt)
+  pcall(syncSign, dt)
   sampleDamage(dt)
   if (job.dmgGrace or 0) > 0 then job.dmgGrace = job.dmgGrace - dt end
   sampleFuel(dt)

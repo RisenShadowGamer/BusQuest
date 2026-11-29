@@ -2,6 +2,10 @@
 
 All notable changes to BusQuest. The full development history, with how each version was tested, is in `docs/PROJECT_PLAN.md`.
 
+## [1.10.3] - 2026-11-29
+### Added
+- The bus's own destination sign shows the line during City Bus jobs and tours: the line number and a short name, for example "403B Simcoe", instead of "NOT IN SERVICE". Long line names ("Oshawa Centre => Durham College") show the destination instead. When the job ends the sign goes back to "Not in service". It can be switched off in BusQuest Phone › Settings. Suggested by RallyCanada9WRX.
+
 ## [1.10.2] - 2026-11-29
 ### Fixed
 - City Bus in big networks showed the wrong lines: the phone keeps up to 24 nearby lines and took the first 24 by line number, so in Oshawa it showed Durham's regional and night lines and left out the town's own lines. It now keeps the lines that come closest to you and lists them by number (2, 10, 401, 900, 900B, N1).

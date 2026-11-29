@@ -1,8 +1,8 @@
-# Installing BusQuest: Tours, Routes & Challenges v1.10.2 (by Shadow)
+# Installing BusQuest: Tours, Routes & Challenges v1.10.3 (by Shadow)
 
 1. **Install BeamNG.Earth** (version 1.8 or newer) if you haven't already.
 2. **Remove older versions.** Delete every older `BusQuest_*.zip` from your BeamNG `mods` folder. Two versions at the same time will conflict.
-3. **Copy the mod.** Put `BusQuest_Tours_Routes_Challenges_v1.10.2.zip` into your BeamNG user folder's `mods` folder (the same folder BeamNG.Earth's zip is in). **Don't unzip it.** You can open the user folder from the BeamNG launcher ("Manage User Folder" / "Open User Folder").
+3. **Copy the mod.** Put `BusQuest_Tours_Routes_Challenges_v1.10.3.zip` into your BeamNG user folder's `mods` folder (the same folder BeamNG.Earth's zip is in). **Don't unzip it.** You can open the user folder from the BeamNG launcher ("Manage User Folder" / "Open User Folder").
 4. **Start the game** and load **Freeroam → BeamNG.Earth**.
 5. **Add the phone:** press **Esc → UI Apps** (or **Ctrl+E**), search for **BusQuest Phone**, and drag it onto the screen.
 6. **Welcome menu:** on your first start the BusQuest welcome menu opens. Type any town or city in the world (e.g. *Bergen*) or choose your current location, then press **Start Career**. (Optional: start the BusQuest helper first, see below, for every town and village and real bus lines.)
@@ -10,7 +10,7 @@
 8. **Doors:** sit in the bus and open **Settings › Bus controls**. If the doors don't move with **Test**, tap **Choose…** and pick the bus's door control from the list.
 
 ## Optional tour bus
-Want to drive tours in the Marcopolo Paradiso G8 1800 DD? It is a separate community vehicle mod: install it yourself from its mod page (zip into `mods`, restart), then choose it on the phone under **Bus Tour › 🚌 Tour bus**. See GUIDE.md (README.md inside the download) for details. BusQuest works without it.
+Want to drive tours in the Marcopolo Paradiso G8 1800 DD? It is a separate community vehicle mod: install it yourself from its mod page (zip into `mods`, restart), then choose it on the phone under **Bus Tour › 🚌 Tour bus**. See README.md for details. BusQuest works without it.
 
 ## Optional: WayLine (signs & announcements)
 Install **WayLine** (Bus Display Controller 2) from BeamNG's mod repository like any mod. BusQuest finds it by itself: the normal city bus gets WayLine's signs, and lines and stops are sent to it. Add the **WayLine** app from the UI Apps menu for voice announcements. Turn it off on the phone in Settings if you don't want it.

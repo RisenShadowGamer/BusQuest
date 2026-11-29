@@ -857,6 +857,8 @@ angular.module('beamng.apps')
           <input type="checkbox" ng-model="s.settings.doorProcedure" ng-change="set('doorProcedure', s.settings.doorProcedure)"></label>
         <label class="row"><span>Show passengers in the seats <small class="muted">(real weight, BeamNG 0.40+)</small></span>
           <input type="checkbox" ng-model="s.settings.seatPassengers" ng-change="set('seatPassengers', s.settings.seatPassengers)"></label>
+        <label class="row"><span>Destination sign shows the line <small class="muted">(number + name on the bus's own sign)</small></span>
+          <input type="checkbox" ng-model="s.settings.busSign" ng-change="set('busSign', s.settings.busSign)"></label>
         <div ng-if="s.wayline.installed">
           <label class="row"><span>WayLine signs &amp; announcements <small class="muted">(line, destination, stops)</small></span>
             <input type="checkbox" ng-model="s.settings.wayline" ng-change="set('wayline', s.settings.wayline)"></label>

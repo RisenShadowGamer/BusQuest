@@ -1,4 +1,4 @@
-# BusQuest: Tours, Routes & Challenges — v1.10.2
+# BusQuest: Tours, Routes & Challenges — v1.10.3
 *Created by Shadow* · a bus career for BeamNG.drive
 
 A bus career for BeamNG.drive on **BeamNG.Earth**. You drive buses on real roads with real bus stops, and take on famous difficult roads all over the world. Everything is controlled from the in-game **BusQuest Phone**.
@@ -98,6 +98,9 @@ Bus Tour and Scenic jobs (including Regional and Sightseeing tours) can use the 
 4. Sit in the Marcopolo once and set **Settings › Passenger capacity** and **Settings › Bus controls** (choose its own door control). BusQuest doesn't assume the city bus's values for it.
 
 While the Marcopolo is selected but not installed, the normal bus is used and the phone says so. With "Tours & Scenic", City Bus and Bus Challenge keep the normal bus. Switch back to the normal BeamNG bus any time in the same list.
+
+## Destination sign
+During City Bus jobs and tours the bus's own destination sign shows the line number and a short name (for example "403B Simcoe"); long line names show the destination instead. At the end of the job it goes back to "Not in service". Switch it off in **Settings › Destination sign shows the line**. This uses the same game event BeamNG's own bus routes use; if a bus's sign doesn't react, nothing else changes.
 
 ## Optional: WayLine signs and announcements
 BusQuest works with **WayLine** (Bus Display Controller 2, by Sanedish, BeamNG resource 39500): destination signs, cabin screens and stop announcements. WayLine is a separate mod and **not included in BusQuest**; without it nothing changes.
