@@ -112,6 +112,23 @@ With WayLine installed:
 
 BusQuest uses only WayLine's documented interface (its WAYLINE_API.md, vehicle controller API). Stops are sent without map positions on purpose: BusQuest decides which stop is next, so WayLine can't run one stop ahead. Its ETA is then WayLine's planned estimate, not a live one.
 
+## Optional: Realistic tickets (new, not yet tested in game)
+**Settings › Passenger system** has two choices. **Default** is the passenger system as always (and stays the default). **Realistic tickets** works like this on City Bus and Bus Tour jobs:
+1. Add the **BusQuest Ticket Machine** app from the UI Apps menu (it opens bottom right; move and resize it like any app).
+2. Stop at a bus stop and open the doors. First, the passengers whose ticket is for this stop get off.
+3. Then the waiting passengers come to you **one at a time**. The Ticket Machine shows each passenger's requested stop (already selected) and the stops ahead on the line.
+4. **Issue ticket** (the requested stop, or pick another stop ahead) or **Reject**. With a ticket, the passenger walks in and only then counts as on board; then the next one asks.
+5. When everyone is served, close the doors and drive on. The doors can't be closed while passengers are still being served.
+6. Every passenger gets off at the stop on their ticket, and only there. At the last stop everyone gets off.
+
+Good to know:
+- Each issued ticket adds the fare (42 kr) to the trip, once. Tickets don't change XP, reputation or the driving rating.
+- The system is chosen when a job starts: changing it during a job counts from the next job.
+- It uses the door procedure (a ticketed job keeps it on until it ends). Scenic, sightseeing and Bus Challenge trips keep their own passenger rules.
+- If the bus is full, the rest stay at the stop.
+- A saved ticketed trip keeps every passenger with their ticket. Passengers still queuing without a ticket when you save stay at the stop.
+- With WayLine, WayLine still shows the line and announces the stops; the Ticket Machine only handles passengers.
+
 ## Trip report, money and career
 - **Trip report** after every completed job:
   - **The trip:** passengers delivered, route completion, damage (if the game reports it) and fuel used (if the bus reports it).

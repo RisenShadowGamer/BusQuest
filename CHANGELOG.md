@@ -1,0 +1,50 @@
+# Changelog
+
+All notable changes to BusQuest. The full development history, with how each version was tested, is in `docs/PROJECT_PLAN.md`.
+
+## [Unreleased]
+
+Built and checked with automated simulations; **not yet tested in game**. The version number stays 1.9.10 until it has been.
+
+### Added
+- Optional realistic passenger ticketing mode (BusQuest Phone › Settings › Passenger system › Realistic tickets).
+- Dedicated in-game BusQuest Ticket Machine UI App.
+- Individual passenger destinations based on the active route's stops.
+- Passenger ticket requests and validation (issue, reject, choose another stop ahead).
+- Sequential passenger boarding in ticketed mode (one passenger at a time).
+- Individual destination-based passenger drop-off.
+- Persistent ticketing mode setting.
+
+### Improved
+- Passenger queue processing.
+- Passenger destination tracking.
+- Ticketed trip save/resume compatibility.
+
+### Compatibility
+- Existing classic passenger system remains the default.
+- Existing career progression and scoring preserved (ticket fares don't affect XP, reputation or ratings).
+- Existing WayLine integration preserved.
+- Existing saved trips remain compatible.
+
+## [1.9.10] - 2026-11-29
+### Changed
+- New BusQuest picture in the phone and the UI Apps list.
+
+## [1.9.9] - 2026-11-29
+### Added
+- Optional WayLine integration: line, destination and stops on WayLine's signs, next-stop announcements.
+
+## [1.9.8] - 2026-11-22
+### Changed
+- More tolerant harsh braking and sudden acceleration checks.
+
+## [1.9.7] - 2026-11-22
+### Changed
+- Much more tolerant sharp-turn check (never below 20 km/h).
+
+## [1.9.6] - 2026-11-22
+### Added
+- Real bus lines in Norway from Entur where OpenStreetMap has none (helper 1.0.3).
+### Fixed
+- The bus spawns on the road, not in the bus-stop shelter; spawn contact no longer costs reputation.
+- No false harsh braking / sharp turn after BeamNG.Earth loading pauses.

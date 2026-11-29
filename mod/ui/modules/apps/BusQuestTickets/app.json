@@ -1,0 +1,17 @@
+{
+  "name": "BusQuest Ticket Machine",
+  "author": "Shadow",
+  "version": "1.0.0",
+  "description": "BusQuest: the driver's ticket machine for the optional Realistic ticket system (BusQuest Phone › Settings › Passenger system)",
+  "directive": "busQuestTickets",
+  "domElement": "<bus-quest-tickets></bus-quest-tickets>",
+  "css": {
+    "width": "290px",
+    "height": "430px",
+    "bottom": "40px",
+    "right": "360px"
+  },
+  "types": [
+    "ui.apps.categories.gameplay"
+  ]
+}

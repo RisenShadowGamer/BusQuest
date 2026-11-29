@@ -17,7 +17,7 @@ pcall(function()
 end)
 
 local exts = { 'busQuest_tripState', 'busQuest_distance', 'busQuest_cityRoutes',
-  'busQuest_tourRoutes', 'busQuest_challengeRoutes', 'busQuest_busControls', 'busQuest_passengers', 'busQuest_savedTrip', 'busQuest_tripScore', 'busQuest_scenicTours', 'busQuest_achievements', 'busQuest_location', 'busQuest_startLocations', 'busQuest_localRoutes', 'busQuest_mapAdapter', 'busQuest_regionalRoutes', 'busQuest_helper', 'busQuest_sightseeing', 'busQuest_driverSkill', 'busQuest_tourBuses', 'busQuest_career', 'busQuest_seats', 'busQuest_wayline', 'busQuest' }
+  'busQuest_tourRoutes', 'busQuest_challengeRoutes', 'busQuest_busControls', 'busQuest_passengers', 'busQuest_savedTrip', 'busQuest_tripScore', 'busQuest_scenicTours', 'busQuest_achievements', 'busQuest_location', 'busQuest_startLocations', 'busQuest_localRoutes', 'busQuest_mapAdapter', 'busQuest_regionalRoutes', 'busQuest_helper', 'busQuest_sightseeing', 'busQuest_driverSkill', 'busQuest_tourBuses', 'busQuest_career', 'busQuest_seats', 'busQuest_wayline', 'busQuest_tickets', 'busQuest' }
 for _, name in ipairs(exts) do pcall(setExtensionUnloadMode, name, 'manual') end
 for _, name in ipairs(exts) do extensions.load(name) end
 for _, name in ipairs(exts) do pcall(setExtensionUnloadMode, name, 'manual') end

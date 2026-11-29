@@ -226,7 +226,8 @@ angular.module('beamng.apps')
  <div class="bbp-mini" ng-if="ui.closed" ng-click="openPhone()" title="Open BusQuest Phone">
   <span class="bbp-mini-icon">🚌</span>
   <span class="bbp-mini-txt" ng-if="s.job && !s.job.boarding">{{s.job.ref}} · {{s.job.next}}</span>
-  <span class="bbp-mini-txt bbp-mini-wait" ng-if="s.job.boarding">⏱ Drive in {{s.job.boarding.driveIn}} s</span>
+  <span class="bbp-mini-txt bbp-mini-wait" ng-if="s.job.boarding && !s.job.boarding.ticketed">⏱ Drive in {{s.job.boarding.driveIn}} s</span>
+  <span class="bbp-mini-txt bbp-mini-wait" ng-if="s.job.boarding && s.job.boarding.ticketed">🎫 Tickets</span>
  </div>
 
  <div class="bbp-phone" ng-if="!ui.closed">
@@ -319,6 +320,7 @@ angular.module('beamng.apps')
     <div class="bbp-card" ng-if="!s.summary.aborted">
       <div class="row"><span>{{s.summary.mode=='challenge' ? 'Checkpoints' : 'Stops served'}}</span><b>{{s.summary.served}}</b></div>
       <div class="row"><span>Passengers boarded</span><b>{{s.summary.passengers}}</b></div>
+      <div class="row" ng-if="s.summary.tickets"><span>Tickets issued · rejected</span><b>{{s.summary.tickets.issued}} · {{s.summary.tickets.rejected}}</b></div>
       <div class="row" ng-if="s.summary.left !== undefined"><span>Passengers who left</span><b>{{s.summary.left}}</b></div>
       <div class="row" ng-if="s.summary.capacity"><span>Bus capacity</span><b>{{s.summary.capacity}}</b></div>
       <div class="row"><span>Harsh driving</span><b>{{s.summary.harsh}}</b></div>
@@ -375,7 +377,9 @@ angular.module('beamng.apps')
       <div class="muted small" ng-if="s.job.proc.step=='boarded'">{{s.job.proc.off}} off · {{s.job.proc.on}} on · boarding complete, close the doors.</div>
       <!-- timed boarding: countdown until you can drive -->
       <div class="bbp-board" ng-if="s.job.boarding">
-        <div class="bbp-board-count"><small>You can drive in</small><b>{{s.job.boarding.driveIn}} s</b></div>
+        <div class="bbp-board-count" ng-if="!s.job.boarding.ticketed"><small>You can drive in</small><b>{{s.job.boarding.driveIn}} s</b></div>
+        <div class="bbp-board-count" ng-if="s.job.boarding.ticketed"><small>Tickets</small><b>{{s.job.boarding.ticket ? 'Waiting' : '…'}}</b></div>
+        <div class="bbp-warn small" ng-if="s.job.boarding.ticket">{{s.job.boarding.ticket.icon}} #{{s.job.boarding.ticket.num}} wants a ticket to <b>{{s.job.boarding.ticket.dest}}</b>: use the <b>Ticket Machine</b> app (UI Apps › BusQuest Ticket Machine).</div>
         <div class="muted small center">{{s.job.boarding.left}} passenger{{s.job.boarding.left==1 ? '' : 's'}} still getting on or off</div>
         <div class="bbp-door" ng-if="s.job.boarding.front">
           <div><small>Front door · getting on</small> <span>{{s.job.boarding.front.icon}} {{s.job.boarding.front.name}}</span> <b>{{s.job.boarding.front.left}} s</b></div>
@@ -393,7 +397,7 @@ angular.module('beamng.apps')
       </div>
       <div class="bbp-procbtns">
         <button class="bbp-pbtn" ng-disabled="s.job.doorsOpen" ng-click="busStep('open')">🚪 Open doors</button>
-        <button class="bbp-pbtn" ng-disabled="!s.job.doorsOpen || s.job.boarding" ng-click="busStep('close')">{{s.job.boarding ? '⏱ ' + s.job.boarding.driveIn + ' s' : '🚪 Close doors'}}</button>
+        <button class="bbp-pbtn" ng-disabled="!s.job.doorsOpen || s.job.boarding" ng-click="busStep('close')">{{s.job.boarding ? (s.job.boarding.ticketed ? '🎫 Tickets…' : '⏱ ' + s.job.boarding.driveIn + ' s') : '🚪 Close doors'}}</button>
       </div>
       <div class="bbp-warn" ng-if="s.job.doorsOpen">Close the passenger doors before departing.</div>
       <div class="muted small bbp-fix">Used the bus's own key?
@@ -859,6 +863,13 @@ angular.module('beamng.apps')
             <input type="checkbox" ng-model="s.settings.waylineBus" ng-change="set('waylineBus', s.settings.waylineBus)"></label>
           <div class="muted small">WayLine is a separate mod by Sanedish. Open the WayLine app (UI Apps) for its voice announcements. Applies to the next job.</div>
         </div>
+        <div class="row"><span>Passenger system</span></div>
+        <div class="bbp-chips">
+          <div class="bbp-chip" ng-class="{sel: s.settings.passengerMode!='ticketed'}" ng-click="set('passengerMode', 'classic')">Default</div>
+          <div class="bbp-chip" ng-class="{sel: s.settings.passengerMode=='ticketed'}" ng-click="set('passengerMode', 'ticketed')">Realistic tickets</div>
+        </div>
+        <div class="muted small" ng-if="s.settings.passengerMode!='ticketed'">Passengers get on and off by themselves, as always.</div>
+        <div class="muted small" ng-if="s.settings.passengerMode=='ticketed'">City Bus and Bus Tour: every passenger asks for a stop, you issue the ticket in the <b>BusQuest Ticket Machine</b> app (add it from UI Apps), one passenger at a time, and they get off at that stop. Uses the door procedure. Starts with your next job<span ng-if="s.job"> (this job keeps its system)</span>.</div>
         <div class="row"><span>Passenger boarding time</span></div>
         <div class="bbp-chips">
           <div class="bbp-chip" ng-class="{sel: s.settings.boardingSpeed=='normal'}" ng-click="set('boardingSpeed', 'normal')">Realistic</div>

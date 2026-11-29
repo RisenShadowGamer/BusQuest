@@ -60,6 +60,7 @@ local defaultSettings = {
   tourBusConfig = '',        -- its configuration key ('' = the entry's default / the vehicle's default)
   tourBusFolder = '',
   tourBusAll = false,        -- true: the chosen optional bus is used for every job (City Bus and Bus Challenge too)        -- the vehicle's folder name, if the player typed it (else found in BeamNG's vehicle list)
+  passengerMode = 'classic', -- 'classic' (default passenger system) | 'ticketed' (realistic tickets, busQuest/tickets.lua)
   boardingSpeed = 'normal',  -- passenger AI boarding time: 'normal' (realistic), 'fast' (half), 'instant' (no waiting)       -- BusQuest welcome menu shown and closed once (new players see it on first start)
 }
 
@@ -178,6 +179,9 @@ local function tourBusMod() return rawget(_G, 'busQuest_tourBuses') end
 local function careerMod() return rawget(_G, 'busQuest_career') end
 local function seatsMod() return rawget(_G, 'busQuest_seats') end
 local function waylineMod() return rawget(_G, 'busQuest_wayline') end
+local function ticketsMod() return rawget(_G, 'busQuest_tickets') end
+local pushTickets -- (ticket machine state event) defined further down
+local ticketsShownActive = false
 local clearWayline -- (WayLine) defined further down
 local function sightsMod() return rawget(_G, 'busQuest_sightseeing') end
 local function helperOn() local H = helperMod() return H and H.available() or false end
@@ -281,8 +285,45 @@ end
 -- busy stops come from the route data (cities.json "hubs", tour towns); nothing is hard-coded here
 local function stopWeight() return 1 end
 
+-- Realistic tickets: those whose ticket is for this stop get off; the ones who want to board only form a
+-- queue. Nobody in the queue is on board (roster / onboard) until the driver has issued their ticket and they
+-- have walked in (updateTicketBoarding). Returns off, 0, queue length.
+local function servePassengersTicketed(stop, isLast)
+  local P, TK = passengersMod(), ticketsMod()
+  job.roster = job.roster or {}
+  local removed, stay = TK.splitAlighting(job.roster, job.idx, isLast)
+  job.roster = stay
+  local off = #removed
+  local queue = {}
+  if not isLast then
+    local after = job.onboard - off
+    local free = math.max(0, job.capacity - after)
+    local want = 0
+    if P then
+      local _, on = P.exchange({ onboard = after, capacity = job.capacity },
+        { first = stop == job.stops[1], last = false, weight = stop.weight or stopWeight(stop.name), mode = job.mode })
+      want = on
+    else
+      want = math.random(0, 5)
+    end
+    for _ = 1, math.min(want, free) do
+      local base = P and P.makePassenger(job.mode) or { type = 'commuter', board = 1.5, alight = 0.9 }
+      local px = TK.newPassenger(base, job.nextPid, job.stops, job.idx)
+      if not px then break end
+      job.nextPid = job.nextPid + 1
+      queue[#queue + 1] = px
+    end
+  end
+  job.lastLists = { removed = removed, added = {}, before = job.onboard, queue = queue, ticketed = true }
+  job.onboard = job.onboard - off
+  job.leftTotal = job.leftTotal + off
+  job.lastExchange = { stop = stop.name, off = off, on = 0, waiting = #queue }
+  return off, 0, #queue
+end
+
 -- Passengers leave / board at a stop (passengers.lua). Count stays within 0..capacity.
 local function servePassengers(stop, isLast)
+  if job.ticketed and ticketsMod() then return servePassengersTicketed(stop, isLast) end
   local P = passengersMod()
   local first = stop == job.stops[1]
   local off, on, now
@@ -326,6 +367,13 @@ local function startBoarding()
   local lists = job.lastLists
   job.lastLists = nil
   local mult = BOARD_MULT[settings.boardingSpeed] or 1
+  if lists and lists.ticketed then
+    if (#lists.removed + #lists.queue) == 0 then return false end
+    job.boarding = { ticketed = true, off = lists.removed, on = {}, iOff = 1, iOn = 1, tOff = 0, tOn = 0, mult = mult,
+      start = lists.before, offDone = 0, onDone = 0, queue = lists.queue, qi = 1, request = nil, stopIdx = job.idx }
+    if pushTickets then pushTickets() end
+    return true
+  end
   if not lists or mult == 0 or (#lists.removed + #lists.added) == 0 then return false end
   job.boarding = { off = lists.removed, on = lists.added, iOff = 1, iOn = 1, tOff = 0, tOn = 0, mult = mult,
     start = lists.before, offDone = 0, onDone = 0 }
@@ -333,6 +381,13 @@ local function startBoarding()
 end
 
 local function boardingLeft(b)
+  if b.ticketed then -- tickets: one after another; the time depends on the driver, so only walking time is known
+    local left, eta = 0, 0
+    for i = b.iOff, #b.off do left = left + 1 eta = eta + b.off[i].alight * b.mult end
+    for i = b.iOn, #b.on do left = left + 1 eta = eta + b.on[i].board * b.mult end
+    left = left + (b.request and 1 or 0) + math.max(0, #b.queue - b.qi + 1)
+    return left, math.max(0, eta - b.tOff - b.tOn)
+  end
   local left, eta, etaOff, etaOn = 0, 0, 0, 0
   for i = b.iOff, #b.off do left = left + 1 etaOff = etaOff + b.off[i].alight * b.mult end
   for i = b.iOn, #b.on do left = left + 1 etaOn = etaOn + b.on[i].board * b.mult end
@@ -341,10 +396,58 @@ local function boardingLeft(b)
   return left, math.max(etaOff, etaOn)
 end
 
+-- Realistic tickets, at the stop with the doors open, strictly one after another:
+-- 1 those with a ticket for this stop get off (their own times), 2 the next passenger in the queue asks for a
+-- ticket and waits for the driver (Ticket Machine app), 3 with a ticket they walk in (their own boarding time)
+-- and only then count as on board, 4 the next one asks. The doors stay open until the queue is empty.
+local function updateTicketBoarding(dt, b)
+  while b.iOff <= #b.off do
+    local need = b.off[b.iOff].alight * b.mult
+    b.tOff = b.tOff + dt
+    dt = 0
+    if b.tOff < need then return end
+    b.tOff = 0
+    b.iOff, b.offDone = b.iOff + 1, b.offDone + 1
+  end
+  if b.iOn <= #b.on then
+    local px = b.on[b.iOn]
+    b.tOn = b.tOn + dt
+    if b.tOn < px.board * b.mult then return end
+    b.tOn = 0
+    b.iOn, b.onDone = b.iOn + 1, b.onDone + 1
+    table.insert(job.roster, px)
+    job.onboard = job.onboard + 1
+    job.boardedTotal = job.boardedTotal + 1
+    if job.lastExchange then job.lastExchange.on = (job.lastExchange.on or 0) + 1 end
+    pushTickets()
+    return -- the next passenger comes forward on the next frame
+  end
+  if not b.request and b.qi <= #b.queue then
+    if (b.start - b.offDone + b.onDone) >= job.capacity then
+      local left = #b.queue - b.qi + 1
+      job.tickets.leftBehind = job.tickets.leftBehind + left
+      b.qi = #b.queue + 1
+      msg(('The bus is full: %d passenger%s stay at the stop.'):format(left, left == 1 and '' or 's'), 4)
+    else
+      b.request = b.queue[b.qi]
+      b.request.selected = b.request.destinationStopIndex
+      b.qi = b.qi + 1
+      pushTickets()
+      return
+    end
+  end
+  if b.request then return end -- waiting for the driver's ticket
+  job.boarding = nil
+  if job.proc and job.proc.step == 'boarding' then job.proc.step = 'boarded' end
+  msg(job.idx == #job.stops and 'Everyone is off. Close the doors.' or 'Boarding complete. Close the doors.', 3)
+  pushTickets()
+end
+
 local function updateBoarding(dt)
   local b = job and job.boarding
   if not b then return end
   if not job.doorsOpen then return end -- (closing is refused while boarding; this only guards odd states)
+  if b.ticketed then return updateTicketBoarding(dt, b) end
   -- rear door: getting off
   if b.iOff <= #b.off then
     b.tOff = b.tOff + dt
@@ -435,6 +538,19 @@ local function startPlan(a, plan, mode, selectedDistance, how)
   job.ownVehicle = how == 'drive'
   job.vip = vip or nil
   job.selectedDistance = selectedDistance
+  -- passenger system: chosen when the job starts (a change on the phone counts from the next job)
+  if settings.passengerMode == 'ticketed' then
+    local TK = ticketsMod()
+    local okE, why = false, 'ticket module missing'
+    if TK then okE, why = TK.eligible(mode, job.stops, settings.doorProcedure) end
+    if okE then
+      job.ticketed, job.nextPid = true, 1
+      job.ticketToken = ('%d-%d'):format(os.time(), math.random(100000, 999999))
+      job.tickets = { issued = 0, rejected = 0, wrong = 0, leftBehind = 0 }
+    else
+      msg(('Realistic tickets are not used for this job (%s). Passengers board as usual.'):format(why), 6)
+    end
+  end
   if job.ownVehicle then job.spawn = nil end -- you drive to the first stop yourself
   local wantModel, _, busNote = jobBus(mode)
   job.busModel = wantModel
@@ -718,6 +834,7 @@ function M.setSetting(key, value)
   if defaultSettings[key] == nil then return end
   if type(defaultSettings[key]) == 'boolean' then value = value == true or value == 'true' end
   if key == 'boardingSpeed' and value ~= 'normal' and value ~= 'fast' and value ~= 'instant' then return end
+  if key == 'passengerMode' and value ~= 'classic' and value ~= 'ticketed' then return end
   if type(defaultSettings[key]) == 'string' and type(value) ~= 'string' then return end
   settings[key] = value
   if key == 'doorBrake' and not value then setDoorBrake(false) end
@@ -946,7 +1063,8 @@ local PROC_NEXT = { stopped = 'open', boarding = 'wait', boarded = 'close' }
 local STEP_LABEL = { open = 'Open doors', close = 'Close doors' }
 local DEPART_MSG = 'Close the passenger doors before departing.'
 
-local function usesProcedure() return job and settings.doorProcedure and job.mode ~= 'challenge' end
+-- (a ticketed job keeps the door procedure until it ends: tickets are issued while the doors are open)
+local function usesProcedure() return job and (settings.doorProcedure or job.ticketed) and job.mode ~= 'challenge' end
 
 -- Stop is served as soon as the bus stands still in the stop zone (no waiting time) when the
 -- door procedure is off; with the procedure the passengers change when the doors open (see busStep).
@@ -967,11 +1085,15 @@ local function stopServed(a, stop, isLast)
     msg(('%s: %s — %d of %d'):format(stop.kind and 'Sight' or 'Viewpoint', stop.name, servedCount(), #job.stops - 1), 4)
     return 0, 0
   end
-  local off, on = servePassengers(stop, isLast)
-  local pay = CFG.payPerStop + on * CFG.fare
+  local off, on, waiting = servePassengers(stop, isLast)
+  local pay = CFG.payPerStop + on * CFG.fare -- (tickets: on = 0 here, each fare is added when its ticket is issued)
   job.earnings = job.earnings + pay
   if not usesProcedure() then stop.done = true end
-  msg(('%s — %d off, %d on  (+%d kr)'):format(stop.name, off, on, pay), 4)
+  if job.ticketed then
+    msg(('%s — %d off, %d waiting for a ticket  (+%d kr)'):format(stop.name, off, waiting or 0, pay), 4)
+  else
+    msg(('%s — %d off, %d on  (+%d kr)'):format(stop.name, off, on, pay), 4)
+  end
   return off, on
 end
 
@@ -1089,7 +1211,7 @@ local function finishJob(a)
     routeName = job.route.name, startName = job.plan.startName, destId = job.plan.destId, challengeId = job.challengeId,
     difficulty = job.challengeInfo and job.challengeInfo.difficulty, difficultyLabel = job.challengeInfo and job.challengeInfo.label,
     country = job.challengeInfo and job.challengeInfo.country,
-    served = #job.stops - 1, earnings = job.earnings,
+    served = #job.stops - 1, earnings = job.earnings, tickets = job.tickets,
     time = fmtTime(job.elapsed), rating = rating,
     passengers = job.boardedTotal, left = job.leftTotal, capacity = job.capacity, harsh = job.harsh, doorWarnings = job.doorWarnings,
     distanceKm = job.odometer / 1000, plannedKm = job.plan.distanceKm,
@@ -1379,6 +1501,11 @@ function M.busStep(step)
   end
   if step == 'open' and job.doorsOpen then msg('The doors are already open.', 3) return end
   if step == 'close' and not job.doorsOpen then msg('The doors are already closed.', 3) return end
+  if step == 'close' and job.boarding and job.boarding.ticketed then
+    local left = boardingLeft(job.boarding)
+    msg(('%d passenger%s still getting off or waiting for a ticket. Serve them in the Ticket Machine before closing the doors.'):format(left, left == 1 and ' is' or 's are'), 4)
+    return
+  end
   if step == 'close' and job.boarding then
     local left, eta = boardingLeft(job.boarding)
     msg(('Passengers are still getting on and off (%d left, about %d s). Wait before closing the doors.'):format(left, math.ceil(eta)), 3)
@@ -1586,8 +1713,31 @@ function M.resumeTrip(how)
   j.capacity = math.max(capacityOf(j.busModel), j.onboard) -- never fewer seats than passengers
   -- the individual passengers are not saved: recreate as many as are on board (same mix as the job)
   local P = passengersMod()
+  local TK = ticketsMod()
+  local savedRoster = j.roster
   j.roster, j.boarding = {}, nil
-  for _ = 1, j.onboard do table.insert(j.roster, P and P.makePassenger(j.mode) or { type = 'commuter', board = 1.5, alight = 0.9 }) end
+  if j.ticketed and TK then
+    -- ticketed trip: the passengers were saved with their tickets; same people, same destinations, no duplicates
+    j.roster = TK.restoreRoster(savedRoster, j.stops, j.idx)
+    local maxId = 0
+    for _, px in ipairs(j.roster) do if px.id > maxId then maxId = px.id end end
+    while #j.roster > j.onboard do table.remove(j.roster) end
+    while #j.roster < j.onboard do -- (only if the file was edited / damaged) someone with a ticket to a stop ahead
+      maxId = maxId + 1
+      local px = TK.newPassenger(P and P.makePassenger(j.mode) or { type = 'commuter', board = 1.5, alight = 0.9 }, maxId, j.stops, j.idx - 1)
+      if not px then break end
+      px.ticketIssued = true
+      table.insert(j.roster, px)
+    end
+    j.onboard = #j.roster
+    j.nextPid = math.max(tonumber(j.nextPid) or 1, maxId + 1)
+    j.ticketToken = ('%d-%d'):format(os.time(), math.random(100000, 999999)) -- old machine pages can't act on it
+    j.tickets = type(j.tickets) == 'table' and j.tickets or { issued = 0, rejected = 0, wrong = 0, leftBehind = 0 }
+    for _, k in ipairs({ 'issued', 'rejected', 'wrong', 'leftBehind' }) do j.tickets[k] = tonumber(j.tickets[k]) or 0 end
+  else
+    j.ticketed = nil
+    for _ = 1, j.onboard do table.insert(j.roster, P and P.makePassenger(j.mode) or { type = 'commuter', board = 1.5, alight = 0.9 }) end
+  end
   local back = j.idx > 1 and j.stops[j.idx - 1] or j.stops[1]
   j.spawn = how == 'spawn' and { name = back.name, lat = back.lat, lon = back.lon, kind = 'stop', label = 'bus stop' } or nil
   job = j
@@ -2529,6 +2679,18 @@ local function boardingState()
     local ty = P and P.TYPES[b.on[i].type] or { icon = '🧑', name = b.on[i].type }
     table.insert(queue, { icon = ty.icon, name = ty.name, s = math.floor(b.on[i].board * b.mult * 10 + 0.5) / 10 })
   end
+  if b.ticketed then
+    local q = {}
+    for i = b.qi, math.min(#b.queue, b.qi + 4) do
+      local ty = P and P.TYPES[b.queue[i].type] or { icon = '🧑', name = b.queue[i].type }
+      q[#q + 1] = { icon = ty.icon, name = ty.name, s = math.floor(b.queue[i].board * b.mult * 10 + 0.5) / 10 }
+    end
+    local r = b.request
+    local rty = r and (P and P.TYPES[r.type] or { icon = '🧑', name = r.type }) or nil
+    return { ticketed = true, driveIn = math.ceil(eta), left = left, front = who(b.on, b.iOn, b.tOn, 'board'), rear = who(b.off, b.iOff, b.tOff, 'alight'),
+      waitingOn = math.max(0, #b.queue - b.qi + 1) + 1, waitingOff = math.max(0, #b.off - b.iOff + 1), queue = q,
+      ticket = r and { num = ('%03d'):format(r.id), icon = rty.icon, name = rty.name, dest = r.destinationName } or nil, full = false }
+  end
   return { driveIn = math.ceil(eta), left = left, front = who(b.on, b.iOn, b.tOn, 'board'), rear = who(b.off, b.iOff, b.tOff, 'alight'),
     waitingOn = math.max(0, #b.on - b.iOn + 1), waitingOff = math.max(0, #b.off - b.iOff + 1), queue = queue,
     full = (b.start - b.offDone + b.onDone) >= job.capacity and b.iOn <= #b.on }
@@ -2547,6 +2709,117 @@ local function seatIcons()
   end
   if b then for i = b.iOff, #b.off do if #out < 120 then out[#out + 1] = (P and P.TYPES[b.off[i].type] and P.TYPES[b.off[i].type].icon) or '🧑' end end end
   return out
+end
+
+-- ---------------------------------------------------------------- ticket machine (BusQuestTickets app)
+-- Everything is decided here; the app only shows this state and sends button presses, each checked against
+-- the running job (token), the passenger waiting right now (id) and the route (valid stop ahead).
+local function ticketState()
+  local TK, P = ticketsMod(), passengersMod()
+  local st = { enabled = settings.passengerMode == 'ticketed', active = false, fare = CFG.fare }
+  if not job then return st end
+  st.inJob = true
+  if not job.ticketed then
+    st.note = st.enabled and 'This job uses the default passenger system (tickets start with your next City Bus or Bus Tour job).' or nil
+    return st
+  end
+  local first, last = job.stops[1], job.stops[#job.stops]
+  st.active = job.phase == 'driving'
+  st.token = job.ticketToken
+  st.line = { ref = job.route.ref or '', color = job.route.color, from = first and first.name or '', to = job.route.destination or (last and last.name) or '' }
+  st.stop = job.stops[job.idx] and job.stops[job.idx].name or ''
+  st.nextStop = st.stop
+  st.onboard, st.capacity = shownOnboard(), job.capacity
+  st.totals = job.tickets
+  st.doorsOpen = job.doorsOpen == true
+  st.last = job.lastTicket
+  local b = job.boarding
+  if b and b.ticketed then
+    st.atStop = true
+    st.waiting = math.max(0, #b.queue - b.qi + 1)
+    st.alighting = math.max(0, #b.off - b.iOff + 1)
+    local w = b.on[b.iOn]
+    if w then
+      local ty = P and P.TYPES[w.type] or { name = w.type, icon = '🧑' }
+      st.walking = { num = ('%03d'):format(w.id), icon = ty.icon, name = ty.name, dest = w.destinationName }
+    end
+    local r = b.request
+    if r and TK then
+      local ty = P and P.TYPES[r.type] or { name = r.type, icon = '🧑' }
+      local opts, nValid = TK.options(job.stops, r.boardingStopIndex, r.requestedStopIndex)
+      local found = false
+      for _, o in ipairs(opts) do if o.idx == r.selected then found = true end end
+      if not found then r.selected = r.requestedStopIndex end
+      st.request = { id = r.id, num = ('%03d'):format(r.id), icon = ty.icon, typeName = ty.name,
+        requested = r.requestedStopIndex, requestedName = job.stops[r.requestedStopIndex].name,
+        selected = r.selected, options = opts, more = math.max(0, nValid - #opts), fare = CFG.fare }
+    end
+  else
+    st.atStop = job.proc ~= nil
+  end
+  return st
+end
+
+pushTickets = function()
+  if not guihooks then return end
+  local ok, st = pcall(ticketState)
+  if ok then guihooks.trigger('BusQuestTickets', st) end
+end
+
+function M.ticketState() pushTickets() end
+
+-- the passenger the driver is serving right now, if (token, id) still names them
+local function ticketRequest(token, pid)
+  local b = job and job.boarding
+  if not job or not job.ticketed or not b or not b.ticketed or not b.request then return nil end
+  if tostring(token) ~= tostring(job.ticketToken) then return nil end -- a request from an earlier job / stale page
+  if tonumber(pid) ~= b.request.id then return nil end            -- already served (double click) or someone else
+  return b.request, b
+end
+
+-- choose another stop on the machine (must be ahead of where the passenger boards)
+function M.ticketSelect(token, pid, destIdx)
+  local r = ticketRequest(token, pid)
+  local TK = ticketsMod()
+  if r and TK and TK.isValidDestination(job.stops, r.boardingStopIndex, destIdx) then r.selected = math.floor(tonumber(destIdx)) end
+  pushTickets()
+end
+
+-- issue the ticket: the passenger may board (they count as on board once they have walked in)
+function M.ticketIssue(token, pid, destIdx)
+  local r, b = ticketRequest(token, pid)
+  local TK = ticketsMod()
+  if not r or not TK or r.ticketIssued then pushTickets() return false end
+  local d = tonumber(destIdx) or r.selected or r.requestedStopIndex
+  if not TK.isValidDestination(job.stops, r.boardingStopIndex, d) then
+    msg('That stop is not on the way for this passenger.', 3)
+    pushTickets()
+    return false
+  end
+  d = math.floor(d)
+  r.ticketIssued = true
+  r.destinationStopIndex, r.destinationName = d, job.stops[d].name
+  local wrong = d ~= r.requestedStopIndex
+  job.tickets.issued = job.tickets.issued + 1
+  if wrong then job.tickets.wrong = job.tickets.wrong + 1 end
+  job.earnings = job.earnings + CFG.fare -- the fare, once, with the ticket
+  b.request = nil
+  table.insert(b.on, r)
+  job.lastTicket = { num = ('%03d'):format(r.id), result = wrong and 'wrong' or 'issued', dest = r.destinationName,
+    requested = job.stops[r.requestedStopIndex].name }
+  pushTickets()
+  return true
+end
+
+-- refuse the passenger: they stay at the stop
+function M.ticketReject(token, pid)
+  local r, b = ticketRequest(token, pid)
+  if not r then pushTickets() return false end
+  b.request = nil
+  job.tickets.rejected = job.tickets.rejected + 1
+  job.lastTicket = { num = ('%03d'):format(r.id), result = 'rejected', dest = r.destinationName }
+  pushTickets()
+  return true
 end
 
 local function buildState()
@@ -2603,7 +2876,7 @@ local function buildState()
       dist = job.dist and math.floor(job.dist + 0.5) or nil,
       kmLeft = job.kmLeft and math.floor(job.kmLeft * 10 + 0.5) / 10 or job.plan.distanceKm,
       plannedKm = math.floor(job.plan.distanceKm * 10 + 0.5) / 10,
-      onboard = job.onboard, earnings = job.earnings,
+      onboard = job.onboard, earnings = job.earnings, ticketed = job.ticketed or false, tickets = job.tickets,
       inBus = job.inBus ~= false, harsh = job.harsh, stopRadius = job.stopRadius, mode = job.mode,
     }
   end
@@ -2700,6 +2973,10 @@ function M.onUpdate(dtReal, dtSim)
     if not job and isEarth() then pcall(M.loadNearbyLines) end
     local ok, st = pcall(buildState)
     if ok then guihooks.trigger('BusQuestState', st) else log('E', LOG, 'state error: ' .. tostring(st)) end
+    if settings.passengerMode == 'ticketed' or (job and job.ticketed) or ticketsShownActive then
+      ticketsShownActive = job ~= nil and job.ticketed == true
+      pushTickets()
+    end
   end
 end
 

@@ -13,7 +13,8 @@ M.FORMAT = 1
 -- job fields that are saved (everything else is rebuilt when the trip is resumed)
 local KEEP = { 'mode', 'stopRadius', 'challengeId', 'challengeInfo', 'route', 'plan', 'stops', 'cum', 'idx',
   'elapsed', 'onboard', 'boardedTotal', 'leftTotal', 'earnings', 'harsh', 'doorWarnings', 'lastExchange',
-  'capacity', 'busModel', 'odometer', 'ownVehicle', 'selectedDistance', 'mapId', 'skipped', 'skill', 'vip' }
+  'capacity', 'busModel', 'odometer', 'ownVehicle', 'selectedDistance', 'mapId', 'skipped', 'skill', 'vip',
+  'ticketed', 'nextPid', 'tickets' }
 
 local cached -- last read / written data (nil = no saved trip)
 local loaded = false
@@ -30,6 +31,18 @@ function M.fromJob(job, pose)
   local d = { format = M.FORMAT, savedAt = os.time() }
   for _, k in ipairs(KEEP) do d[k] = copy(job[k]) end
   d.proc = job.proc and { step = job.proc.step == 'boarding' and 'boarded' or job.proc.step, off = job.proc.off, on = job.proc.on } or nil
+  -- realistic tickets: every passenger on board with their ticket (id, type, boarding stop, destination).
+  -- A stop in progress is saved as finished ('boarded'): those who already have a ticket and are walking in
+  -- are saved as on board; those still queuing without a ticket simply stay at the stop (never duplicated).
+  if job.ticketed then
+    local list = {}
+    for _, p in ipairs(job.roster or {}) do list[#list + 1] = copy(p) end
+    local b = job.boarding
+    if b and b.ticketed then for i = b.iOn, #b.on do list[#list + 1] = copy(b.on[i]) end end
+    for _, p in ipairs(list) do p.selected = nil end
+    d.roster = list
+    d.onboard = #list
+  end
   d.doorsOpen = job.doorsOpen == true
   if pose then d.pose = { lat = pose.lat, lon = pose.lon } end
   return d
