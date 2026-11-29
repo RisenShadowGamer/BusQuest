@@ -2,6 +2,10 @@
 
 All notable changes to BusQuest. The full development history, with how each version was tested, is in `docs/PROJECT_PLAN.md`.
 
+## [1.10.5] - 2026-11-29
+### Fixed
+- The "next stop" screen inside the bus said "End of line" during a route. BusQuest now gives the bus the stops still to come, and updates it at every stop, so the screen shows your next stop. Reported by RallyCanada9WRX.
+
 ## [1.10.4] - 2026-11-29
 Reported and suggested by RallyCanada9WRX.
 ### Fixed

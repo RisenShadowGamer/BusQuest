@@ -9,7 +9,7 @@ M.dependencies = { 'busQuest_tripState', 'busQuest_distance', 'busQuest_cityRout
   'busQuest_startLocations', 'busQuest_localRoutes', 'busQuest_mapAdapter', 'busQuest_regionalRoutes',
   'busQuest_helper', 'busQuest_sightseeing', 'busQuest_driverSkill', 'busQuest_tourBuses', 'busQuest_career', 'busQuest_seats' }
 
-local VERSION = '1.10.4'
+local VERSION = '1.10.5'
 local LOG = 'busQuest'
 local STATS_FILE = '/settings/busQuest/stats.json'
 local SETTINGS_FILE = '/settings/busQuest/settings.json'
@@ -2046,21 +2046,43 @@ local function signText(j)
   local col = type(r.color) == 'string' and r.color:match('^#%x%x%x%x%x%x$') and r.color or nil
   return ref, text, col
 end
-local function sendSign(veh, routeID, direction, color)
-  local lua = ("if controller and controller.onGameplayEvent then controller.onGameplayEvent('bus_setLineInfo', {routeID = %q, direction = %q%s}) end")
-    :format(tostring(routeID or ''), tostring(direction or ''), color and (', routeColor = %q'):format(color) or '')
+-- The bus's inside "next stop" screen reads the line's stop list (tasklist) from the same event: an ordered list of
+-- {triggerName, stopName, pos} (BeamMP's notes on the stock citybus, issue #977). BusQuest sends the stops still to
+-- come, the current target first, and sends it again when a stop is done, so the screen's next stop is always yours
+-- (v1.10.5). Each entry has both the positional fields and the named ones.
+local SIGN_MAX_STOPS = 60
+local function signTasklist(j)
+  if not j or type(j.stops) ~= 'table' then return '' end
+  local a = api()
+  local parts = {}
+  for i = math.max(1, j.idx or 1), math.min(#j.stops, (j.idx or 1) + SIGN_MAX_STOPS - 1) do
+    local st = j.stops[i]
+    local name = tostring(st.name or ('Stop ' .. i)):gsub('%s*%(end%)$', '')
+    local trig = 'busQuest_stop_' .. i
+    local p = a and st.lat and gamePos(a, st.lat, st.lon, 0)
+    local pos = p and ('vec3(%.2f, %.2f, %.2f)'):format(p.x, p.y, p.z or 0) or 'nil'
+    parts[#parts + 1] = ('{%q, %q, %s, triggerName = %q, stopName = %q, pos = %s}'):format(trig, name, pos, trig, name, pos)
+  end
+  return table.concat(parts, ', ')
+end
+local function sendSign(veh, routeID, direction, color, tasklist)
+  local lua = ("if controller and controller.onGameplayEvent then controller.onGameplayEvent('bus_setLineInfo', {routeID = %q, direction = %q%s, tasklist = {%s}}) end")
+    :format(tostring(routeID or ''), tostring(direction or ''), color and (', routeColor = %q'):format(color) or '', tasklist or '')
   return pcall(function() veh:queueLuaCommand(lua) end)
 end
+M._signTasklist = signTasklist -- tests
 local function syncSign(dt)
   if not settings.busSign or not job or not job.busId or job.mode == 'challenge' then return end
-  if job.signBus == job.busId then return end
-  job.signWait = (job.signWait or 1.5) - dt -- a just spawned bus: its vehicle Lua starts after the spawn
-  if job.signWait > 0 then return end
+  if job.signBus == job.busId and job.signIdx == job.idx then return end
+  if job.signBus ~= job.busId then
+    job.signWait = (job.signWait or 1.5) - dt -- a just spawned bus: its vehicle Lua starts after the spawn
+    if job.signWait > 0 then return end
+  end
   local okV, veh = pcall(function() return be:getObjectByID(job.busId) end)
   if not okV or not veh then return end
   local ref, text, col = signText(job)
-  sendSign(veh, ref, text, col)
-  job.signBus, job.signWait = job.busId, nil
+  sendSign(veh, ref, text, col, signTasklist(job))
+  job.signBus, job.signWait, job.signIdx = job.busId, nil, job.idx
 end
 local function clearSign()
   if not job or not job.signBus then return end
@@ -2092,8 +2114,8 @@ end
 
 local function sampleData(dt)
   if not job or job.phase ~= 'driving' then return end
+  pcall(syncSign, dt)    -- before WayLine: WayLine also hears bus_setLineInfo, then gets its own stop index
   pcall(syncWayline, dt)
-  pcall(syncSign, dt)
   sampleDamage(dt)
   if (job.dmgGrace or 0) > 0 then job.dmgGrace = job.dmgGrace - dt end
   sampleFuel(dt)
