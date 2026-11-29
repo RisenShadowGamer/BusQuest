@@ -5,3 +5,6 @@ __pycache__/
 *.zip
 # the user's own BeamNG.Earth add-on file (copy of local.json.example with their path)
 local.json
+
+# except the downloads players need
+!download/*.zip

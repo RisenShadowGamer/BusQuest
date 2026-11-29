@@ -52,7 +52,7 @@ BusQuest only builds routes on roads that exist in the loaded map. It never inve
 
 ## Installation
 
-1. Download the latest release zip (or this repository's `mod/` folder, zipped).
+1. Download **[BusQuest_release_v1.9.10.zip](download/BusQuest_release_v1.9.10.zip)** (click it, then the download button) and unzip it. It contains the mod zip, the BusQuest helper and the guides.
 2. Put `BusQuest_Tours_Routes_Challenges_v1.9.10.zip` **as it is** (don't unzip it) into your BeamNG mods folder:
    `%LOCALAPPDATA%\BeamNG\BeamNG.drive\current\mods\`
 3. Start BeamNG.drive and add the **BusQuest Phone** app from the UI Apps menu.
@@ -83,6 +83,7 @@ The complete player guide is in **[docs/GUIDE.md](docs/GUIDE.md)**. It covers mo
 ## Repository layout
 
 ```
+download/            the ready-to-install download (mod zip + helper + guides)
 mod/                 the BeamNG mod (zip the contents of this folder to install from source)
   lua/ge/extensions/ game logic (busQuest.lua + busQuest/* modules)
   scripts/busQuest/  mod loader
