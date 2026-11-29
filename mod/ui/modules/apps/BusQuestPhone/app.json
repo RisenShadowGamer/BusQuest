@@ -1,0 +1,17 @@
+{
+  "name": "BusQuest Phone",
+  "author": "Shadow",
+  "version": "1.9.9",
+  "description": "BusQuest: Tours, Routes & Challenges — bus career phone (needs BeamNG.Earth for the real routes)",
+  "directive": "busQuestPhone",
+  "domElement": "<bus-quest-phone></bus-quest-phone>",
+  "css": {
+    "width": "300px",
+    "height": "580px",
+    "bottom": "40px",
+    "right": "40px"
+  },
+  "types": [
+    "ui.apps.categories.gameplay"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+ "comment": "Scenic Tour routes (Bus Tour › Scenic). Each route is a chain of node ids from tours_nordland.json; consecutive nodes must be connected by an edge there, so every route runs on the same real roads (OSRM-measured) as normal tours. Stops between start and finish are drive-through viewpoints (checkpoints). Only places already in the tour network are used; descriptions only state what the listed sources say. Needs BeamNG.Earth (real coordinates).",
+ "source": "Distances: tours_nordland.json (OSRM). Facts: en.wikipedia.org/wiki/Saltstraumen, visitnorway.com (Saltstraumen), rv17.no (Kystriksveien), no.wikipedia.org/wiki/Polarsirkelsenteret, visithelgeland.com (Arctic Circle Center), en.wikipedia.org/wiki/Sulitjelma, visitnorway.com (Junkerdal National Park, Nordland nasjonalparksenter Storjord)",
+ "routes": [
+  {
+   "id": "saltstraumen",
+   "name": "Saltstraumen maelstrom",
+   "path": [
+    "salten_hub",
+    "loding",
+    "saltstraumen"
+   ],
+   "description": "From Bodø along Rv80 and Rv17 to Saltstraumen, a narrow strait with one of the strongest tidal currents in the world. Rv17 crosses it on the Saltstraumen bridge."
+  },
+  {
+   "id": "sulitjelma",
+   "name": "Sulitjelma mountain valley",
+   "path": [
+    "fauske",
+    "sulitjelma"
+   ],
+   "description": "From Fauske on Fv830 inland to Sulitjelma, a former mining town by the lake Langvatnet, surrounded by mountains and glaciers near the Swedish border."
+  },
+  {
+   "id": "junkerdal",
+   "name": "Saltdal and Junkerdal",
+   "path": [
+    "fauske",
+    "rognan",
+    "storjord",
+    "junkerdal"
+   ],
+   "description": "From Fauske on E6 through Rognan and Saltdal to Storjord (Nordland national park centre), then Rv77 to Junkerdal by Junkerdal National Park."
+  },
+  {
+   "id": "saltfjellet",
+   "name": "Saltfjellet and the Arctic Circle",
+   "path": [
+    "fauske",
+    "rognan",
+    "storjord",
+    "lonsdal",
+    "polar"
+   ],
+   "description": "From Fauske on E6 up over Saltfjellet to the Arctic Circle Centre (Polarsirkelsenteret), about 680 m above sea level, where E6 crosses the Arctic Circle."
+  },
+  {
+   "id": "kystriksveien",
+   "name": "Kystriksveien (Rv17) coast road",
+   "path": [
+    "salten_hub",
+    "loding",
+    "saltstraumen",
+    "inndyr",
+    "ornes",
+    "glomfjord"
+   ],
+   "description": "From Bodø past Saltstraumen and south along Rv17, the coastal road Kystriksveien, via Inndyr and Ørnes to Glomfjord."
+  }
+ ]
+}

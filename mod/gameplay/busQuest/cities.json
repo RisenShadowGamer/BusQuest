@@ -1,0 +1,5 @@
+{
+ "comment": "Optional bundled City Bus lines. BusQuest ships none: on BeamNG.Earth City Bus uses the real bus lines around you (BusQuest helper, OpenStreetMap) or a local route from the roads around you. To bundle lines for a city, add an entry { id, name, area, country, region, description, file, hubs, terminal } here and a routes file in the format fetch_osm_routes.py writes.",
+ "default": null,
+ "cities": []
+}

@@ -1,0 +1,38 @@
+{
+ "comment": "Per-bus settings for the passenger doors and capacity. Keys are vehicle model folder names (vehicles/<model>/). For each step (open, close) list the NAMES of that bus's own vehicle-specific input actions from vehicles/<model>/input_actions*.json (the same actions shown under Options > Controls for that bus). A toggle action can be listed for both open and close. An empty list [] means the step is simulated. Leave a step out to use automatic detection. Choices made on the phone (Settings > Bus controls > Choose…) override this file and are saved to settings/busQuest/busControls.json (per model). The phone lists the bus's controls from BeamNG's input system, so this file is only needed to give everyone a default. Passenger capacity: \"defaultCapacity\" is used for any bus without its own \"capacity\"; add \"capacity\": <number> to a model (e.g. \"citybus\": { \"capacity\": 70 }). BeamNG has no documented seat-count value, so capacity is configured here or on the phone (Settings > Passenger capacity).",
+ "defaultCapacity": 70,
+ "example": {
+  "mybus": {
+   "open": [
+    "mybus_doors_toggle"
+   ],
+   "close": [
+    "mybus_doors_toggle"
+   ],
+   "capacity": 45
+  }
+ },
+ "vehicles": {},
+ "optionalComment": "Optional tour buses: community vehicle mods a player MAY install. BusQuest contains none of their files. \"models\": the vehicle's folder name(s) under vehicles/ if known (none is assumed here); otherwise BusQuest looks in BeamNG's own vehicle list for a vehicle whose brand + name + folder contain every word in \"match\", or the player types the folder name on the phone. \"modes\": where it may be used (tour = Bus Tour incl. regional, scenic = Scenic and Sightseeing). \"defaultConfig\": a configuration key of that vehicle, or \"\" for its default. \"capacity\": passengers, or null = not known (the player sets it in Settings > Passenger capacity while sitting in the bus; until then the default capacity is used). Door controls are the bus's own input actions, chosen in Settings > Bus controls (nothing is preset).",
+ "optional": [
+  {
+   "id": "marcopolo_g8_1800dd",
+   "name": "Marcopolo Paradiso G8 1800 DD",
+   "category": "Luxury double-decker coach",
+   "modes": [
+    "tour",
+    "scenic"
+   ],
+   "models": [],
+   "match": [
+    "paradiso",
+    "1800"
+   ],
+   "defaultConfig": "",
+   "capacity": null,
+   "modPage": "https://www.modland.net/beamng.drive-mods/buses/marcopolo-paradiso-g8-1800-dd-free-infotainment-livery.html",
+   "credits": "Community vehicle mod (converted and modified by C6g3, passengers by AgentY). Not part of BusQuest.",
+   "install": "Download the vehicle mod from its mod page, put its zip in your BeamNG mods folder (do not unzip), restart the game, then press Rescan here."
+  }
+ ]
+}

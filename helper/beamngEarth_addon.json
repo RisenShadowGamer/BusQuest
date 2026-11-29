@@ -1,0 +1,5 @@
+{"options": [
+  {"key": "port", "label": "Port", "type": "int", "default": 47830, "min": 1024, "max": 65535, "arg": "--port",
+   "help": "The port BusQuest talks to. Change it only if another program uses 47830; BusQuest reads it automatically."}
+ ],
+ "run": {"args": [], "port": 47830, "page": "http://127.0.0.1:{port}/"}}

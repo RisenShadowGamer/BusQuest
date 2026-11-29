@@ -1,0 +1,1762 @@
+{
+ "name": "Bus Challenge real-world roads",
+ "version": 2,
+ "comment": "Real-world difficult roads. status: 'verified' = start, finish and checkpoints are points on the road from OSRM road geometry (OpenStreetMap), km = OSRM driving distance; 'unverified' = the road exists (see source) but the route could not be matched to it, so it is not offered. maps: maps where the road exists ('beamng_earth' = real world). facts: only values stated in 'source' (hairpins, maxGradePct, maxAltitudeM, narrow, singleTrack, surface, cliff, busTraffic, limitedPassing); missing = unknown. measured: from the simplified OSRM outline (lower bounds): sinuosity = road km / straight km, turns90 / reversals = bends of >=90 / >=135 degrees, straightShare = share of distance in long straight segments. The difficulty score is calculated in challengeRoutes.lua from facts + measured. Checked 2026-11-22.",
+ "inspired": {
+  "comment": "Map-specific 'Real-World Inspired' routes for maps without real roads: { \"<level>\": [ {id, name, inspiredBy, start, finish, km, checkpoints (game x/y/z)} ] }. None verified yet."
+ },
+ "challenges": [
+  {
+   "id": "lysevegen",
+   "name": "Lysevegen",
+   "road": "Fv500",
+   "country": "Norway",
+   "region": "Rogaland",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Lysebotn kai",
+    "kind": "open",
+    "lat": 59.054689,
+    "lon": 6.645261
+   },
+   "finish": {
+    "name": "Top of the Lysebotn climb",
+    "lat": 59.027817,
+    "lon": 6.658196
+   },
+   "km": 8.5,
+   "facts": {
+    "hairpins": 27,
+    "maxGradePct": 16,
+    "singleTrack": true,
+    "narrow": true,
+    "surface": "paved",
+    "tunnelHairpin": true
+   },
+   "measured": {
+    "sinuosity": 2.77,
+    "turns90": 17,
+    "reversals": 9,
+    "reversalsAtKm": [
+     1.5,
+     2.6,
+     3.1,
+     3.5,
+     3.6,
+     4.0,
+     4.2,
+     5.2,
+     5.6
+    ],
+    "straightShare": 0.16
+   },
+   "busSuitability": null,
+   "description": "From the quay at the end of the Lysefjord through a 1.1 km tunnel with a hairpin inside it, then 27 hairpin bends up the cliff. Partly single-track: use the passing places.",
+   "source": "visitnorway.com; dangerousroads.org (27 hairpins, 9.4 % avg, 16 % max, single-track); Wikipedia: Lysebotn",
+   "checkpoints": [
+    {
+     "km": 4.2,
+     "lat": 59.051079,
+     "lon": 6.662992
+    }
+   ]
+  },
+  {
+   "id": "kotor",
+   "name": "Kotor Serpentine",
+   "road": "R-1 (P1)",
+   "country": "Montenegro",
+   "region": "Bay of Kotor",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Start of the serpentine, Kotor",
+    "kind": "stop",
+    "lat": 42.4014,
+    "lon": 18.7628
+   },
+   "finish": {
+    "name": "Above Krstac towards Njeguši",
+    "lat": 42.432221,
+    "lon": 18.812606
+   },
+   "km": 16.9,
+   "facts": {
+    "hairpins": 25,
+    "narrow": true,
+    "surface": "paved",
+    "limitedPassing": true
+   },
+   "measured": {
+    "sinuosity": 3.17,
+    "turns90": 23,
+    "reversals": 18,
+    "reversalsAtKm": [
+     0.4,
+     1.0,
+     1.4,
+     3.6,
+     4.9,
+     5.7,
+     6.6,
+     6.9,
+     7.2,
+     7.5,
+     7.9,
+     8.5,
+     8.8,
+     9.3,
+     9.7,
+     10.2,
+     10.8,
+     11.4
+    ],
+    "straightShare": 0.0
+   },
+   "busSuitability": null,
+   "description": "25 numbered hairpins up the mountainside above the Bay of Kotor. The road is not wide and oncoming traffic in the bends is the hard part; in summer the serpentine runs on alternating one-way time windows.",
+   "source": "Wikipedia: R-1 regional road (Montenegro) (25 hairpins after Krstac); pjammcycling.com (alternating windows); Airbnb guide (not particularly wide)",
+   "checkpoints": [
+    {
+     "km": 4.1,
+     "lat": 42.409503,
+     "lon": 18.778916
+    },
+    {
+     "km": 8.2,
+     "lat": 42.404704,
+     "lon": 18.781525
+    },
+    {
+     "km": 12.3,
+     "lat": 42.406075,
+     "lon": 18.786293
+    }
+   ]
+  },
+  {
+   "id": "stelvio",
+   "name": "Stelvio Pass (north side)",
+   "road": "SS38",
+   "country": "Italy",
+   "region": "South Tyrol",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Prato allo Stelvio",
+    "kind": "stop",
+    "lat": 46.618948,
+    "lon": 10.593868
+   },
+   "finish": {
+    "name": "Passo dello Stelvio (2,757 m)",
+    "lat": 46.528671,
+    "lon": 10.452959
+   },
+   "km": 25.2,
+   "facts": {
+    "hairpins": 48,
+    "maxGradePct": 14,
+    "maxAltitudeM": 2757,
+    "surface": "paved"
+   },
+   "measured": {
+    "sinuosity": 1.71,
+    "turns90": 29,
+    "reversals": 26,
+    "reversalsAtKm": [
+     12.1,
+     13.5,
+     13.8,
+     14.4,
+     14.7,
+     15.1,
+     15.7,
+     16.0,
+     17.6,
+     17.9,
+     18.4,
+     18.7,
+     19.3,
+     19.4,
+     19.6,
+     19.8,
+     20.4,
+     20.6,
+     21.2,
+     21.4,
+     22.5,
+     22.9,
+     23.5,
+     23.9,
+     24.6,
+     24.8
+    ],
+    "straightShare": 0.36
+   },
+   "busSuitability": null,
+   "description": "48 numbered hairpins from Prato to the second-highest paved pass in the Alps: about 1,850 m of climbing at 7.4 % average, most hairpins in the second half.",
+   "source": "climbfinder.com; cycloclimbing.com; roadcyclinguk.com (max 14 %)",
+   "checkpoints": [
+    {
+     "km": 5.5,
+     "lat": 46.591638,
+     "lon": 10.549198
+    },
+    {
+     "km": 10.4,
+     "lat": 46.562262,
+     "lon": 10.518268
+    },
+    {
+     "km": 14.4,
+     "lat": 46.540311,
+     "lon": 10.50301
+    },
+    {
+     "km": 18.7,
+     "lat": 46.533902,
+     "lon": 10.488356
+    },
+    {
+     "km": 22.9,
+     "lat": 46.533013,
+     "lon": 10.463976
+    }
+   ]
+  },
+  {
+   "id": "calobra",
+   "name": "Sa Calobra (Coll dels Reis)",
+   "road": "MA-2141",
+   "country": "Spain",
+   "region": "Mallorca",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Sa Calobra",
+    "kind": "stop",
+    "lat": 39.850326,
+    "lon": 2.799942
+   },
+   "finish": {
+    "name": "Lluc",
+    "lat": 39.821436,
+    "lon": 2.884694
+   },
+   "km": 23.7,
+   "facts": {
+    "hairpins": 26,
+    "narrow": true,
+    "surface": "paved",
+    "busTraffic": true,
+    "loop270": true
+   },
+   "measured": {
+    "sinuosity": 2.99,
+    "turns90": 26,
+    "reversals": 8,
+    "reversalsAtKm": [
+     6.2,
+     6.6,
+     7.9,
+     8.5,
+     8.6,
+     8.7,
+     11.1,
+     11.2
+    ],
+    "straightShare": 0.0
+   },
+   "busSuitability": "Coaches drive it daily",
+   "description": "Up from the cove on the Coll dels Reis: 26 hairpins and a 270° loop where the road passes under itself. Traffic goes single file in the gorge and real coaches use the road, staying in the middle to keep off the rock walls.",
+   "source": "Cycling UK (26 hairpins, 270° loop, coaches, single file)",
+   "checkpoints": [
+    {
+     "km": 4.7,
+     "lat": 39.834694,
+     "lon": 2.806818
+    },
+    {
+     "km": 8.9,
+     "lat": 39.829207,
+     "lon": 2.814563
+    },
+    {
+     "km": 12.9,
+     "lat": 39.814872,
+     "lon": 2.825958
+    },
+    {
+     "km": 17.4,
+     "lat": 39.822485,
+     "lon": 2.853975
+    },
+    {
+     "km": 21.5,
+     "lat": 39.813337,
+     "lon": 2.889468
+    }
+   ]
+  },
+  {
+   "id": "transfagarasan",
+   "name": "Transfăgărășan (north side)",
+   "road": "DN7C",
+   "country": "Romania",
+   "region": "Făgăraș Mountains",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "DN1 / DN7C junction (Cârțișoara)",
+    "kind": "stop",
+    "lat": 45.744488,
+    "lon": 24.575788
+   },
+   "finish": {
+    "name": "Bâlea Lac (2,042 m)",
+    "lat": 45.604265,
+    "lon": 24.616103
+   },
+   "km": 32.2,
+   "facts": {
+    "hairpins": 25,
+    "maxGradePct": 10.3,
+    "maxAltitudeM": 2042,
+    "surface": "paved"
+   },
+   "measured": {
+    "sinuosity": 2.02,
+    "turns90": 30,
+    "reversals": 18,
+    "reversalsAtKm": [
+     9.3,
+     11.2,
+     12.0,
+     14.4,
+     15.2,
+     19.3,
+     26.0,
+     26.2,
+     26.4,
+     26.8,
+     27.0,
+     27.5,
+     27.8,
+     28.2,
+     28.4,
+     28.7,
+     30.6,
+     31.2
+    ],
+    "straightShare": 0.14
+   },
+   "busSuitability": null,
+   "description": "The north ramp to Bâlea Lake at 2,042 m: steep hairpin turns, long S-curves and sharp descents.",
+   "source": "Wikipedia: DN7C; climbfinder.com (25 hairpins, steepest segment 10.3 %)",
+   "checkpoints": [
+    {
+     "km": 5.4,
+     "lat": 45.699945,
+     "lon": 24.57029
+    },
+    {
+     "km": 10.6,
+     "lat": 45.675384,
+     "lon": 24.585346
+    },
+    {
+     "km": 15.8,
+     "lat": 45.661654,
+     "lon": 24.592339
+    },
+    {
+     "km": 21.1,
+     "lat": 45.651534,
+     "lon": 24.60939
+    },
+    {
+     "km": 26.2,
+     "lat": 45.617754,
+     "lon": 24.612675
+    }
+   ]
+  },
+  {
+   "id": "g318",
+   "name": "Nujiang 72 Turns (Sichuan–Tibet Highway)",
+   "road": "G318",
+   "country": "China",
+   "region": "Tibet (Baxoi)",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Bangda",
+    "kind": "stop",
+    "lat": 30.241381,
+    "lon": 97.271196
+   },
+   "finish": {
+    "name": "Baxoi",
+    "lat": 30.053287,
+    "lon": 96.919884
+   },
+   "km": 99.7,
+   "facts": {
+    "hairpins": 72,
+    "maxAltitudeM": 4651,
+    "surface": "paved",
+    "cliff": true
+   },
+   "measured": {
+    "sinuosity": 2.51,
+    "turns90": 34,
+    "reversals": 18,
+    "reversalsAtKm": [
+     10.7,
+     15.2,
+     29.5,
+     30.2,
+     31.0,
+     31.5,
+     32.9,
+     34.3,
+     36.0,
+     36.9,
+     38.3,
+     41.4,
+     41.7,
+     42.9,
+     44.0,
+     45.2,
+     45.4,
+     52.8
+    ],
+    "straightShare": 0.14
+   },
+   "busSuitability": null,
+   "description": "Over Yela Pass (about 4,650 m) and down the famous 72 Turns to the Nujiang canyon: the steepest descent of the Sichuan–Tibet line, then on to Baxoi.",
+   "source": "dangerousroads.org (Ye La 4,651 m, G318 paved); trip.com (steepest downhill on the line); architizer.com (cliffs of the Nujiang canyon)",
+   "checkpoints": [
+    {
+     "km": 5.1,
+     "lat": 30.210339,
+     "lon": 97.292139
+    },
+    {
+     "km": 10.7,
+     "lat": 30.198823,
+     "lon": 97.297171
+    },
+    {
+     "km": 16.2,
+     "lat": 30.170016,
+     "lon": 97.294452
+    },
+    {
+     "km": 21.6,
+     "lat": 30.15222,
+     "lon": 97.293981
+    },
+    {
+     "km": 27.5,
+     "lat": 30.13341,
+     "lon": 97.27478
+    },
+    {
+     "km": 32.9,
+     "lat": 30.114564,
+     "lon": 97.294504
+    },
+    {
+     "km": 38.3,
+     "lat": 30.114313,
+     "lon": 97.302792
+    },
+    {
+     "km": 43.4,
+     "lat": 30.099914,
+     "lon": 97.304166
+    },
+    {
+     "km": 49.1,
+     "lat": 30.076264,
+     "lon": 97.272236
+    },
+    {
+     "km": 55.7,
+     "lat": 30.096228,
+     "lon": 97.223353
+    },
+    {
+     "km": 61.1,
+     "lat": 30.103555,
+     "lon": 97.177339
+    },
+    {
+     "km": 66.5,
+     "lat": 30.066676,
+     "lon": 97.157655
+    },
+    {
+     "km": 72.4,
+     "lat": 30.028889,
+     "lon": 97.129727
+    },
+    {
+     "km": 79.0,
+     "lat": 30.024147,
+     "lon": 97.07585
+    },
+    {
+     "km": 84.8,
+     "lat": 30.022059,
+     "lon": 97.029345
+    },
+    {
+     "km": 90.4,
+     "lat": 30.0534,
+     "lon": 96.993975
+    },
+    {
+     "km": 95.5,
+     "lat": 30.064364,
+     "lon": 96.951228
+    }
+   ]
+  },
+  {
+   "id": "sach",
+   "name": "Sach Pass (Chamba – Killar)",
+   "road": "Chamba–Killar road",
+   "country": "India",
+   "region": "Himachal Pradesh",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Chamba",
+    "kind": "stop",
+    "lat": 32.553494,
+    "lon": 76.125826
+   },
+   "finish": {
+    "name": "Killar",
+    "lat": 33.097762,
+    "lon": 76.395901
+   },
+   "km": 166.2,
+   "facts": {
+    "maxAltitudeM": 4420,
+    "narrow": true,
+    "surface": "unpaved",
+    "cliff": true,
+    "waterCrossings": true
+   },
+   "measured": {
+    "sinuosity": 2.53,
+    "turns90": 30,
+    "reversals": 19,
+    "reversalsAtKm": [
+     31.4,
+     39.3,
+     49.2,
+     60.5,
+     76.0,
+     83.5,
+     90.9,
+     112.4,
+     113.9,
+     114.9,
+     115.7,
+     118.6,
+     123.4,
+     127.3,
+     128.9,
+     150.2,
+     152.8,
+     158.2,
+     163.3
+    ],
+    "straightShare": 0.14
+   },
+   "busSuitability": null,
+   "description": "The shortest and toughest road from Chamba to Killar, over Sach Pass at about 4,420 m. Narrow and unmetalled near the pass, with water crossings, blind turns and sheer drops.",
+   "source": "Wikipedia: Saach Pass (narrow, unmetalled, 170 km); tripoto.com (sharp curves, blind turns, sheer drops); discoverwithdheeraj.com (166 km, altitudes)",
+   "checkpoints": [
+    {
+     "km": 12.7,
+     "lat": 32.636712,
+     "lon": 76.087481
+    },
+    {
+     "km": 23.2,
+     "lat": 32.672029,
+     "lon": 76.05274
+    },
+    {
+     "km": 34.8,
+     "lat": 32.720827,
+     "lon": 76.104932
+    },
+    {
+     "km": 45.5,
+     "lat": 32.772014,
+     "lon": 76.144231
+    },
+    {
+     "km": 56.0,
+     "lat": 32.809748,
+     "lon": 76.143881
+    },
+    {
+     "km": 69.7,
+     "lat": 32.853535,
+     "lon": 76.157237
+    },
+    {
+     "km": 83.5,
+     "lat": 32.916024,
+     "lon": 76.150422
+    },
+    {
+     "km": 95.8,
+     "lat": 32.9185,
+     "lon": 76.158627
+    },
+    {
+     "km": 107.1,
+     "lat": 32.97513,
+     "lon": 76.211981
+    },
+    {
+     "km": 118.6,
+     "lat": 33.008842,
+     "lon": 76.204385
+    },
+    {
+     "km": 128.9,
+     "lat": 33.000756,
+     "lon": 76.256389
+    },
+    {
+     "km": 143.0,
+     "lat": 33.065407,
+     "lon": 76.340469
+    },
+    {
+     "km": 154.4,
+     "lat": 33.093128,
+     "lon": 76.372721
+    }
+   ]
+  },
+  {
+   "id": "zojila",
+   "name": "Zoji La",
+   "road": "NH1",
+   "country": "India",
+   "region": "Kashmir – Ladakh",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Sonamarg",
+    "kind": "stop",
+    "lat": 34.304239,
+    "lon": 75.295459
+   },
+   "finish": {
+    "name": "Drass",
+    "lat": 34.429076,
+    "lon": 75.757965
+   },
+   "km": 64.1,
+   "facts": {
+    "maxAltitudeM": 3528,
+    "narrow": true,
+    "singleTrack": true,
+    "surface": "unpaved",
+    "cliff": true
+   },
+   "measured": {
+    "sinuosity": 1.44,
+    "turns90": 8,
+    "reversals": 5,
+    "reversalsAtKm": [
+     15.3,
+     16.1,
+     16.9,
+     17.2,
+     33.0
+    ],
+    "straightShare": 0.24
+   },
+   "busSuitability": "Difficult for heavy vehicles",
+   "description": "Over Zoji La (3,528 m) from Sonamarg to Drass. Much of the pass is an unpaved single-lane track with steep drops and no barrier; heavy vehicles find it hard to manoeuvre.",
+   "source": "indiahighlight.com (unpaved single-lane); dangerousroads.org (heavy vehicles, no barrier); outlookindia.com (distances)",
+   "checkpoints": [
+    {
+     "km": 5.9,
+     "lat": 34.280942,
+     "lon": 75.33737
+    },
+    {
+     "km": 13.1,
+     "lat": 34.265744,
+     "lon": 75.405904
+    },
+    {
+     "km": 18.6,
+     "lat": 34.268693,
+     "lon": 75.433774
+    },
+    {
+     "km": 23.8,
+     "lat": 34.278111,
+     "lon": 75.469637
+    },
+    {
+     "km": 29.5,
+     "lat": 34.304521,
+     "lon": 75.513209
+    },
+    {
+     "km": 34.8,
+     "lat": 34.322516,
+     "lon": 75.551364
+    },
+    {
+     "km": 42.3,
+     "lat": 34.367962,
+     "lon": 75.590623
+    },
+    {
+     "km": 47.8,
+     "lat": 34.40383,
+     "lon": 75.609454
+    },
+    {
+     "km": 55.0,
+     "lat": 34.408103,
+     "lon": 75.677316
+    },
+    {
+     "km": 60.7,
+     "lat": 34.424077,
+     "lon": 75.726767
+    }
+   ]
+  },
+  {
+   "id": "skippers",
+   "name": "Skippers Canyon Road",
+   "road": "Skippers Road",
+   "country": "New Zealand",
+   "region": "Otago",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Skippers Saddle (Coronet Peak Rd)",
+    "kind": "stop",
+    "lat": -44.920623,
+    "lon": 168.734086
+   },
+   "finish": {
+    "name": "Skippers",
+    "lat": -44.864414,
+    "lon": 168.686677
+   },
+   "km": 18.4,
+   "facts": {
+    "narrow": true,
+    "singleTrack": true,
+    "surface": "unpaved",
+    "cliff": true
+   },
+   "measured": {
+    "sinuosity": 2.53,
+    "turns90": 12,
+    "reversals": 5,
+    "reversalsAtKm": [
+     1.3,
+     1.5,
+     2.7,
+     3.3,
+     8.0
+    ],
+    "straightShare": 0.08
+   },
+   "busSuitability": "Not a bus road: rental vehicles banned, 4WD tours only",
+   "description": "Gold-rush road carved into the canyon wall above the Shotover River: mostly one lane, unsealed, steep, with sheer drops of several hundred metres.",
+   "source": "newzealand.com (narrow, unsealed, rental cars not allowed); dangerousroads.org",
+   "checkpoints": [
+    {
+     "km": 4.3,
+     "lat": -44.939196,
+     "lon": 168.721064
+    },
+    {
+     "km": 8.6,
+     "lat": -44.927056,
+     "lon": 168.693537
+    },
+    {
+     "km": 12.6,
+     "lat": -44.902054,
+     "lon": 168.668372
+    }
+   ]
+  },
+  {
+   "id": "trollstigen",
+   "name": "Trollstigen",
+   "road": "Fv63",
+   "country": "Norway",
+   "region": "Møre og Romsdal",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Åndalsnes stasjon",
+    "kind": "station",
+    "lat": 62.56752,
+    "lon": 7.687003
+   },
+   "finish": {
+    "name": "Top of Trollstigen",
+    "lat": 62.45349,
+    "lon": 7.664026
+   },
+   "km": 19.6,
+   "facts": {
+    "hairpins": 11,
+    "maxGradePct": 10,
+    "narrow": true,
+    "surface": "paved"
+   },
+   "measured": {
+    "sinuosity": 1.54,
+    "turns90": 14,
+    "reversals": 11,
+    "reversalsAtKm": [
+     13.6,
+     13.9,
+     15.2,
+     15.5,
+     16.0,
+     16.2,
+     16.7,
+     16.9,
+     17.3,
+     17.7,
+     18.5
+    ],
+    "straightShare": 0.21
+   },
+   "busSuitability": null,
+   "description": "From Åndalsnes up Isterdalen and the Trollstigen wall: 11 hairpin turns on a 10 % gradient with narrow driving space.",
+   "source": "dangerousroads.org (11 hairpins, 10 %, narrow driving space)",
+   "checkpoints": [
+    {
+     "km": 4.1,
+     "lat": 62.541698,
+     "lon": 7.696089
+    },
+    {
+     "km": 8.2,
+     "lat": 62.512447,
+     "lon": 7.687327
+    },
+    {
+     "km": 13.4,
+     "lat": 62.469763,
+     "lon": 7.671508
+    },
+    {
+     "km": 17.7,
+     "lat": 62.456241,
+     "lon": 7.670289
+    }
+   ]
+  },
+  {
+   "id": "hardknott",
+   "name": "Hardknott Pass",
+   "road": "Eskdale – Duddon road",
+   "country": "United Kingdom",
+   "region": "Lake District",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Eskdale (Boot)",
+    "kind": "stop",
+    "lat": 54.398796,
+    "lon": -3.26633
+   },
+   "finish": {
+    "name": "East side of the pass",
+    "lat": 54.404809,
+    "lon": -3.172305
+   },
+   "km": 6.8,
+   "facts": {
+    "maxGradePct": 33,
+    "singleTrack": true,
+    "narrow": true,
+    "surface": "paved"
+   },
+   "measured": {
+    "sinuosity": 1.12,
+    "turns90": 3,
+    "reversals": 0,
+    "reversalsAtKm": [],
+    "straightShare": 0.0
+   },
+   "busSuitability": "Cars, vans and motorhomes use it; no bus data",
+   "description": "Single-track road with steep switchback bends at up to 1 in 3 (33 %), shared title of steepest road in England.",
+   "source": "Wikipedia: Hardknott Pass (1 in 3, single track); BBC Countryfile (switchback bends)",
+   "checkpoints": [
+    {
+     "km": 4.1,
+     "lat": 54.400298,
+     "lon": -3.21024
+    }
+   ]
+  },
+  {
+   "id": "amalfi",
+   "name": "Amalfi Coast Road",
+   "road": "SS163",
+   "country": "Italy",
+   "region": "Campania",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Positano",
+    "kind": "stop",
+    "lat": 40.628391,
+    "lon": 14.48423
+   },
+   "finish": {
+    "name": "Amalfi",
+    "lat": 40.633871,
+    "lon": 14.602608
+   },
+   "km": 17.2,
+   "facts": {
+    "narrow": true,
+    "surface": "paved",
+    "cliff": true,
+    "busTraffic": true,
+    "limitedPassing": true
+   },
+   "measured": {
+    "sinuosity": 1.72,
+    "turns90": 17,
+    "reversals": 2,
+    "reversalsAtKm": [
+     4.5,
+     15.0
+    ],
+    "straightShare": 0.0
+   },
+   "busSuitability": "Public buses (SITA) operate",
+   "description": "Cut into the cliffs 50–200 m above the sea: single-lane sections, blind bends and constant oncoming buses and scooters on a road just wide enough for two cars.",
+   "source": "italyplanner.com (cliffs, single-lane sections, blind bends); earthtrekkers.com (just wide enough for two cars); positano.com (SITA buses)",
+   "checkpoints": [
+    {
+     "km": 4.1,
+     "lat": 40.623865,
+     "lon": 14.507434
+    },
+    {
+     "km": 8.4,
+     "lat": 40.610225,
+     "lon": 14.532464
+    },
+    {
+     "km": 12.5,
+     "lat": 40.616188,
+     "lon": 14.569889
+    }
+   ]
+  },
+  {
+   "id": "kkh",
+   "name": "Karakoram Highway to Khunjerab",
+   "road": "N-35 (KKH)",
+   "country": "Pakistan",
+   "region": "Gilgit-Baltistan",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Sost",
+    "kind": "stop",
+    "lat": 36.692933,
+    "lon": 74.816352
+   },
+   "finish": {
+    "name": "Khunjerab Pass (4,693 m)",
+    "lat": 36.849998,
+    "lon": 75.428331
+   },
+   "km": 83.1,
+   "facts": {
+    "maxAltitudeM": 4693,
+    "surface": "paved"
+   },
+   "measured": {
+    "sinuosity": 1.45,
+    "turns90": 10,
+    "reversals": 10,
+    "reversalsAtKm": [
+     67.3,
+     67.7,
+     69.8,
+     70.4,
+     71.0,
+     71.4,
+     76.3,
+     76.8,
+     77.6,
+     78.4
+    ],
+    "straightShare": 0.2
+   },
+   "busSuitability": "Daily bus Gilgit – Kashgar",
+   "description": "From Sost through Khunjerab National Park to the highest paved international border crossing in the world.",
+   "source": "Wikipedia: Khunjerab Pass (4,693 m, daily Gilgit–Kashgar bus); visitsilkroad.org (85 km from Sost, paved)",
+   "checkpoints": [
+    {
+     "km": 5.8,
+     "lat": 36.733424,
+     "lon": 74.821554
+    },
+    {
+     "km": 10.8,
+     "lat": 36.763802,
+     "lon": 74.84877
+    },
+    {
+     "km": 16.3,
+     "lat": 36.789876,
+     "lon": 74.89448
+    },
+    {
+     "km": 22.6,
+     "lat": 36.793901,
+     "lon": 74.955462
+    },
+    {
+     "km": 27.9,
+     "lat": 36.832618,
+     "lon": 74.977123
+    },
+    {
+     "km": 33.5,
+     "lat": 36.864642,
+     "lon": 75.012046
+    },
+    {
+     "km": 39.0,
+     "lat": 36.857149,
+     "lon": 75.066485
+    },
+    {
+     "km": 44.3,
+     "lat": 36.866348,
+     "lon": 75.120003
+    },
+    {
+     "km": 51.1,
+     "lat": 36.860182,
+     "lon": 75.180109
+    },
+    {
+     "km": 58.0,
+     "lat": 36.834016,
+     "lon": 75.24399
+    },
+    {
+     "km": 63.5,
+     "lat": 36.829388,
+     "lon": 75.297113
+    },
+    {
+     "km": 69.8,
+     "lat": 36.81836,
+     "lon": 75.349748
+    },
+    {
+     "km": 76.3,
+     "lat": 36.834276,
+     "lon": 75.391694
+    },
+    {
+     "km": 81.3,
+     "lat": 36.842326,
+     "lon": 75.413748
+    }
+   ]
+  },
+  {
+   "id": "halsema",
+   "name": "Halsema Highway",
+   "road": "N204",
+   "country": "Philippines",
+   "region": "Cordillera",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "La Trinidad",
+    "kind": "stop",
+    "lat": 16.455824,
+    "lon": 120.588372
+   },
+   "finish": {
+    "name": "Bontoc",
+    "lat": 17.089003,
+    "lon": 120.97697
+   },
+   "km": 137.4,
+   "facts": {
+    "maxAltitudeM": 2255,
+    "surface": "paved"
+   },
+   "measured": {
+    "sinuosity": 1.68,
+    "turns90": 7,
+    "reversals": 0,
+    "reversalsAtKm": [],
+    "straightShare": 0.19
+   },
+   "busSuitability": null,
+   "description": "The mountain highway from La Trinidad to Bontoc, past its highest point at 2,255 m in Atok.",
+   "source": "Wikipedia: Halsema Highway (150 km, 2,255 m)",
+   "checkpoints": [
+    {
+     "km": 13.2,
+     "lat": 16.497909,
+     "lon": 120.654465
+    },
+    {
+     "km": 23.7,
+     "lat": 16.526775,
+     "lon": 120.705413
+    },
+    {
+     "km": 34.7,
+     "lat": 16.575248,
+     "lon": 120.747522
+    },
+    {
+     "km": 45.8,
+     "lat": 16.632219,
+     "lon": 120.765185
+    },
+    {
+     "km": 56.6,
+     "lat": 16.696526,
+     "lon": 120.778779
+    },
+    {
+     "km": 67.0,
+     "lat": 16.743915,
+     "lon": 120.79855
+    },
+    {
+     "km": 77.0,
+     "lat": 16.804459,
+     "lon": 120.820929
+    },
+    {
+     "km": 87.1,
+     "lat": 16.850818,
+     "lon": 120.862516
+    },
+    {
+     "km": 99.2,
+     "lat": 16.922153,
+     "lon": 120.886908
+    },
+    {
+     "km": 110.6,
+     "lat": 16.987367,
+     "lon": 120.872709
+    },
+    {
+     "km": 123.1,
+     "lat": 17.025919,
+     "lon": 120.942192
+    },
+    {
+     "km": 135.7,
+     "lat": 17.081137,
+     "lon": 120.968445
+    }
+   ]
+  },
+  {
+   "id": "graddis",
+   "name": "Graddis climb",
+   "road": "Rv77",
+   "country": "Norway",
+   "region": "Nordland",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Storjord (E6/Rv77)",
+    "kind": "stop",
+    "lat": 66.816622,
+    "lon": 15.403245
+   },
+   "finish": {
+    "name": "Graddis fjellstue kryss",
+    "lat": 66.750566,
+    "lon": 15.713317
+   },
+   "km": 19.7,
+   "facts": {
+    "surface": "paved"
+   },
+   "measured": {
+    "sinuosity": 1.27,
+    "turns90": 1,
+    "reversals": 1,
+    "reversalsAtKm": [
+     0.4
+    ],
+    "straightShare": 0.27
+   },
+   "description": "Rv77 from the bottom of Saltdalen (about 155 m above sea level) up through Junkerdalen towards the mountains at the Swedish border. A long climb on a quiet mountain road. The old shelf road through Junkerdalsura was so narrow and steep that it was replaced by the Kjernfjell tunnel, which you drive through today.",
+   "source": "Start elevation: EU-DEM via OpenTopoData. Old road: tu.no (Rv77 Kjernfjelltunnelen).",
+   "checkpoints": [
+    {
+     "km": 5.0,
+     "lat": 66.814983,
+     "lon": 15.473923
+    },
+    {
+     "km": 11.3,
+     "lat": 66.797423,
+     "lon": 15.569786
+    },
+    {
+     "km": 16.9,
+     "lat": 66.762738,
+     "lon": 15.659639
+    }
+   ]
+  },
+  {
+   "id": "saltfjellet",
+   "name": "Saltfjellet mountain pass",
+   "road": "E6",
+   "country": "Norway",
+   "region": "Nordland",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Krokstrand",
+    "kind": "stop",
+    "lat": 66.462688,
+    "lon": 15.092083
+   },
+   "finish": {
+    "name": "Lønsdal",
+    "lat": 66.741234,
+    "lon": 15.46101
+   },
+   "km": 42.7,
+   "facts": {
+    "surface": "paved"
+   },
+   "measured": {
+    "sinuosity": 1.22,
+    "turns90": 2,
+    "reversals": 1,
+    "reversalsAtKm": [
+     0.2
+    ],
+    "straightShare": 0.28
+   },
+   "description": "E6 over Saltfjellet from Krokstrand, where the climb starts, across the bare mountain plateau past the Arctic Circle Centre and down to Lønsdal. The road was closed every winter until 1968: expect wind and long climbs with a heavy bus.",
+   "source": "Wikipedia: Saltfjellet (ascent from Krokstrand; closed in winter until 1968).",
+   "checkpoints": [
+    {
+     "km": 5.8,
+     "lat": 66.451429,
+     "lon": 15.198186
+    },
+    {
+     "km": 12.3,
+     "lat": 66.501012,
+     "lon": 15.255776
+    },
+    {
+     "km": 17.8,
+     "lat": 66.539349,
+     "lon": 15.304858
+    },
+    {
+     "km": 24.7,
+     "lat": 66.59534,
+     "lon": 15.353401
+    },
+    {
+     "km": 32.1,
+     "lat": 66.657221,
+     "lon": 15.405687
+    },
+    {
+     "km": 39.1,
+     "lat": 66.713917,
+     "lon": 15.463271
+    }
+   ]
+  },
+  {
+   "id": "melfjord",
+   "name": "Melfjord mountain road",
+   "road": "Melfjordveien",
+   "country": "Norway",
+   "region": "Nordland",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Mo i Rana stasjon",
+    "kind": "station",
+    "lat": 66.309604,
+    "lon": 14.134046
+   },
+   "finish": {
+    "name": "Melfjordbotn kai",
+    "lat": 66.522166,
+    "lon": 13.666356
+   },
+   "km": 61.0,
+   "facts": {
+    "surface": "paved"
+   },
+   "measured": {
+    "sinuosity": 1.94,
+    "turns90": 7,
+    "reversals": 2,
+    "reversalsAtKm": [
+     42.4,
+     56.3
+    ],
+    "straightShare": 0.14
+   },
+   "description": "From Mo i Rana past lake Langvatnet and over Melfjellet to the dead end at Melfjordbotn quay. The most winding challenge: the road is almost twice as long as the straight line, with many sharp bends.",
+   "source": "Visit Helgeland (Melfjellet, Melfjordbotn). Winding measured from OSRM road geometry.",
+   "checkpoints": [
+    {
+     "km": 5.9,
+     "lat": 66.325515,
+     "lon": 14.2188
+    },
+    {
+     "km": 11.7,
+     "lat": 66.342875,
+     "lon": 14.314518
+    },
+    {
+     "km": 17.4,
+     "lat": 66.384609,
+     "lon": 14.289851
+    },
+    {
+     "km": 22.8,
+     "lat": 66.380964,
+     "lon": 14.198255
+    },
+    {
+     "km": 28.7,
+     "lat": 66.38354,
+     "lon": 14.073102
+    },
+    {
+     "km": 34.2,
+     "lat": 66.408813,
+     "lon": 14.006517
+    },
+    {
+     "km": 39.7,
+     "lat": 66.432774,
+     "lon": 13.917454
+    },
+    {
+     "km": 44.8,
+     "lat": 66.441662,
+     "lon": 13.853112
+    },
+    {
+     "km": 50.3,
+     "lat": 66.466236,
+     "lon": 13.770691
+    },
+    {
+     "km": 56.0,
+     "lat": 66.497571,
+     "lon": 13.725425
+    }
+   ]
+  },
+  {
+   "id": "villmark",
+   "name": "Villmarksveien (Wilderness Road)",
+   "road": "Villmarksveien",
+   "country": "Norway",
+   "region": "Nordland",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Fiplingdal kryss (E6)",
+    "kind": "stop",
+    "lat": 65.212899,
+    "lon": 13.377716
+   },
+   "finish": {
+    "name": "Hattfjelldal",
+    "lat": 65.596464,
+    "lon": 13.99023
+   },
+   "km": 64.5,
+   "facts": {
+    "surface": "paved",
+    "narrow": true
+   },
+   "measured": {
+    "sinuosity": 1.26,
+    "turns90": 1,
+    "reversals": 1,
+    "reversalsAtKm": [
+     43.0
+    ],
+    "straightShare": 0.38
+   },
+   "description": "The Wilderness Road from the E6 at Fiplingdal past Røssvatnet to Hattfjelldal. Sealed but very narrow and of varying standard, with meeting places (M signs) instead of room to pass: plan every oncoming car.",
+   "source": "nordnorge.com: The wildest wilderness road is in Helgeland.",
+   "checkpoints": [
+    {
+     "km": 7.4,
+     "lat": 65.269327,
+     "lon": 13.448132
+    },
+    {
+     "km": 15.8,
+     "lat": 65.329877,
+     "lon": 13.536586
+    },
+    {
+     "km": 29.0,
+     "lat": 65.429758,
+     "lon": 13.665126
+    },
+    {
+     "km": 34.7,
+     "lat": 65.474629,
+     "lon": 13.649088
+    },
+    {
+     "km": 39.8,
+     "lat": 65.516258,
+     "lon": 13.684573
+    },
+    {
+     "km": 50.7,
+     "lat": 65.558157,
+     "lon": 13.754192
+    },
+    {
+     "km": 57.3,
+     "lat": 65.584158,
+     "lon": 13.861722
+    },
+    {
+     "km": 62.3,
+     "lat": 65.602991,
+     "lon": 13.946812
+    }
+   ]
+  },
+  {
+   "id": "kystriks",
+   "name": "Kystriksveien Gildeskål",
+   "road": "Rv17",
+   "country": "Norway",
+   "region": "Nordland",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Saltstraumen",
+    "kind": "stop",
+    "lat": 67.228517,
+    "lon": 14.621981
+   },
+   "finish": {
+    "name": "Inndyr",
+    "lat": 67.035102,
+    "lon": 14.029486
+   },
+   "km": 62.6,
+   "facts": {
+    "surface": "paved",
+    "narrow": true
+   },
+   "measured": {
+    "sinuosity": 1.87,
+    "turns90": 7,
+    "reversals": 2,
+    "reversalsAtKm": [
+     0.7,
+     55.4
+    ],
+    "straightShare": 0.18
+   },
+   "description": "Rv17 Kystriksveien from Saltstraumen along the fjords of Gildeskål to Inndyr. Narrow, winding coastal road: almost twice as long as the straight line, with many sharp bends between sea and mountain.",
+   "source": "visitnorway.com: Kystriksveien (narrow winding roads). Winding measured from OSRM road geometry.",
+   "checkpoints": [
+    {
+     "km": 6.5,
+     "lat": 67.199709,
+     "lon": 14.634143
+    },
+    {
+     "km": 14.4,
+     "lat": 67.183133,
+     "lon": 14.495878
+    },
+    {
+     "km": 20.0,
+     "lat": 67.154861,
+     "lon": 14.407041
+    },
+    {
+     "km": 25.8,
+     "lat": 67.119762,
+     "lon": 14.320318
+    },
+    {
+     "km": 33.1,
+     "lat": 67.077067,
+     "lon": 14.275823
+    },
+    {
+     "km": 38.6,
+     "lat": 67.036159,
+     "lon": 14.269051
+    },
+    {
+     "km": 44.7,
+     "lat": 66.992001,
+     "lon": 14.217913
+    },
+    {
+     "km": 49.8,
+     "lat": 66.98338,
+     "lon": 14.146035
+    },
+    {
+     "km": 55.4,
+     "lat": 66.985885,
+     "lon": 14.04277
+    }
+   ]
+  },
+  {
+   "id": "glomfjord",
+   "name": "Glomfjord – Ørnes",
+   "road": "Rv17",
+   "country": "Norway",
+   "region": "Nordland",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Glomfjord",
+    "kind": "stop",
+    "lat": 66.817095,
+    "lon": 13.940701
+   },
+   "finish": {
+    "name": "Ørnes kai",
+    "lat": 66.868227,
+    "lon": 13.703725
+   },
+   "km": 18.3,
+   "facts": {
+    "surface": "paved"
+   },
+   "measured": {
+    "sinuosity": 1.55,
+    "turns90": 1,
+    "reversals": 0,
+    "reversalsAtKm": [],
+    "straightShare": 0.14
+   },
+   "description": "Short Rv17 stretch through long tunnels and sweeping bends high above the fjord, ending at Ørnes quay.",
+   "source": "nordnorge.com: Norwegian Scenic Route Helgeland (Glomfjord to Ørnes).",
+   "checkpoints": [
+    {
+     "km": 5.2,
+     "lat": 66.809637,
+     "lon": 13.828554
+    },
+    {
+     "km": 10.4,
+     "lat": 66.83518,
+     "lon": 13.773077
+    },
+    {
+     "km": 15.7,
+     "lat": 66.855512,
+     "lon": 13.719895
+    }
+   ]
+  },
+  {
+   "id": "sulitjelma",
+   "name": "Sulitjelma road (warm-up)",
+   "road": "Fv830",
+   "country": "Norway",
+   "region": "Nordland",
+   "status": "verified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "start": {
+    "name": "Fauske rutebilstasjon",
+    "kind": "terminal",
+    "lat": 67.259325,
+    "lon": 15.39054
+   },
+   "finish": {
+    "name": "Sulitjelma skole",
+    "lat": 67.134139,
+    "lon": 16.069978
+   },
+   "km": 38.0,
+   "facts": {
+    "surface": "paved"
+   },
+   "measured": {
+    "sinuosity": 1.17,
+    "turns90": 0,
+    "reversals": 0,
+    "reversalsAtKm": [],
+    "straightShare": 0.35
+   },
+   "description": "Warm-up: the road built in 1972 on the old railway line to the mining town of Sulitjelma. Tunnels, long straights, gentle curves and climbs along the lakes.",
+   "source": "UiT arkitekturguide: Sulitjelmaveien.",
+   "checkpoints": [
+    {
+     "km": 5.7,
+     "lat": 67.247479,
+     "lon": 15.476368
+    },
+    {
+     "km": 11.9,
+     "lat": 67.219863,
+     "lon": 15.570303
+    },
+    {
+     "km": 18.3,
+     "lat": 67.193546,
+     "lon": 15.69855
+    },
+    {
+     "km": 24.4,
+     "lat": 67.172045,
+     "lon": 15.793
+    },
+    {
+     "km": 29.5,
+     "lat": 67.165947,
+     "lon": 15.903424
+    },
+    {
+     "km": 35.0,
+     "lat": 67.14488,
+     "lon": 16.005852
+    }
+   ]
+  },
+  {
+   "id": "yungas",
+   "name": "Yungas Road (Death Road)",
+   "road": "North Yungas Road",
+   "country": "Bolivia",
+   "region": "La Paz",
+   "status": "unverified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "reason": "The router sends the bus mostly along the new Route 3 (81 km instead of the 64 km old road), so it cannot be guaranteed that the challenge follows the real Death Road.",
+   "facts": {
+    "narrow": true,
+    "singleTrack": true,
+    "surface": "unpaved",
+    "cliff": true
+   },
+   "source": "Wikipedia: Yungas Road; dangerousroads.org"
+  },
+  {
+   "id": "guoliang",
+   "name": "Guoliang Tunnel Road",
+   "road": "Guoliang Tunnel",
+   "country": "China",
+   "region": "Henan",
+   "status": "unverified",
+   "maps": [
+    "beamng_earth"
+   ],
+   "reason": "The tunnel position could not be matched to a drivable road in the routing data (snapped 440 m away), so the route may not pass through the tunnel.",
+   "facts": {
+    "narrow": true,
+    "singleTrack": true,
+    "cliff": true
+   },
+   "source": "Wikipedia: Guoliang Tunnel (1.25 km, 1 lane, 4 m wide)"
+  }
+ ]
+}

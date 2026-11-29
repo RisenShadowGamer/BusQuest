@@ -1,0 +1,529 @@
+{
+ "name": "Nordland and Trøndelag",
+ "region": "Nordland and Trøndelag",
+ "country": "Norway",
+ "comment": "Bus Tour road network. Nodes are stops; 'town' nodes can be chosen as start or destination. Coordinates are points snapped onto the road by the OSRM router (OpenStreetMap road data), so every stop lies on a drivable road. Edge km = OSRM driving distance between the two stops (no ferries). Checked 2026-11-22 with router.project-osrm.org. 'start' = where tours start and end in that town, in order of preference: bus terminal / bus station ('terminal'), rail station that buses serve ('station'), open area such as a ferry quay ('open'), or the main bus stop when none of these is known ('stop'). Start points are NSR stop places (Entur), snapped onto the road with OSRM; accessKm = OSRM road km from the start point to the town's tour stop. Bognes moved to the ferry quay (Ulsvåg–Bognes 22.3 km).",
+ "source": "Road data: OpenStreetMap contributors (ODbL), routed with OSRM.",
+ "nodes": [
+  {
+   "id": "salten_hub",
+   "name": "Bodø",
+   "town": true,
+   "lat": 67.282717,
+   "lon": 14.379757,
+   "start": {
+    "name": "Bodø sentrumsterminal",
+    "kind": "terminal",
+    "lat": 67.283069,
+    "lon": 14.379482,
+    "nsr": "NSR:StopPlace:62233",
+    "accessKm": 0.05
+   }
+  },
+  {
+   "id": "loding",
+   "name": "Løding",
+   "town": false,
+   "lat": 67.296735,
+   "lon": 14.745054
+  },
+  {
+   "id": "fauske",
+   "name": "Fauske",
+   "town": true,
+   "lat": 67.25893,
+   "lon": 15.393287,
+   "start": {
+    "name": "Fauske rutebilstasjon",
+    "kind": "terminal",
+    "lat": 67.259347,
+    "lon": 15.390601,
+    "nsr": "NSR:StopPlace:48755",
+    "accessKm": 0.2
+   }
+  },
+  {
+   "id": "saltstraumen",
+   "name": "Saltstraumen",
+   "town": false,
+   "lat": 67.228517,
+   "lon": 14.621981
+  },
+  {
+   "id": "inndyr",
+   "name": "Inndyr",
+   "town": false,
+   "lat": 67.035068,
+   "lon": 14.029458
+  },
+  {
+   "id": "ornes",
+   "name": "Ørnes",
+   "town": true,
+   "lat": 66.867569,
+   "lon": 13.707399,
+   "start": {
+    "name": "Ørnes kai",
+    "kind": "open",
+    "lat": 66.868228,
+    "lon": 13.703717,
+    "nsr": "NSR:StopPlace:59490",
+    "accessKm": 0.2
+   }
+  },
+  {
+   "id": "glomfjord",
+   "name": "Glomfjord",
+   "town": true,
+   "lat": 66.812783,
+   "lon": 13.946737,
+   "start": {
+    "name": "Glomfjord",
+    "kind": "stop",
+    "lat": 66.817128,
+    "lon": 13.940719,
+    "nsr": "NSR:StopPlace:47802",
+    "accessKm": 4.5
+   }
+  },
+  {
+   "id": "rognan",
+   "name": "Rognan",
+   "town": true,
+   "lat": 67.095598,
+   "lon": 15.394315,
+   "start": {
+    "name": "Rognan stasjon",
+    "kind": "station",
+    "lat": 67.093443,
+    "lon": 15.39809,
+    "nsr": "NSR:StopPlace:58958",
+    "accessKm": 0.5
+   }
+  },
+  {
+   "id": "storjord",
+   "name": "Storjord",
+   "town": false,
+   "lat": 66.816627,
+   "lon": 15.403231
+  },
+  {
+   "id": "junkerdal",
+   "name": "Junkerdal",
+   "town": false,
+   "lat": 66.819581,
+   "lon": 15.529063
+  },
+  {
+   "id": "lonsdal",
+   "name": "Lønsdal",
+   "town": false,
+   "lat": 66.741234,
+   "lon": 15.46101
+  },
+  {
+   "id": "polar",
+   "name": "Polarsirkelsenteret",
+   "town": false,
+   "lat": 66.551488,
+   "lon": 15.320672
+  },
+  {
+   "id": "storforshei",
+   "name": "Storforshei",
+   "town": false,
+   "lat": 66.402693,
+   "lon": 14.523989
+  },
+  {
+   "id": "mo",
+   "name": "Mo i Rana",
+   "town": true,
+   "lat": 66.312793,
+   "lon": 14.142876,
+   "start": {
+    "name": "Mo i Rana stasjon",
+    "kind": "station",
+    "lat": 66.309636,
+    "lon": 14.13403,
+    "nsr": "NSR:StopPlace:59243",
+    "accessKm": 0.9
+   }
+  },
+  {
+   "id": "korgen",
+   "name": "Korgen",
+   "town": false,
+   "lat": 66.077639,
+   "lon": 13.825439
+  },
+  {
+   "id": "mosjoen",
+   "name": "Mosjøen",
+   "town": true,
+   "lat": 65.836866,
+   "lon": 13.190564,
+   "start": {
+    "name": "Mosjøen stasjon",
+    "kind": "station",
+    "lat": 65.844627,
+    "lon": 13.200534,
+    "nsr": "NSR:StopPlace:58971",
+    "accessKm": 1.6
+   }
+  },
+  {
+   "id": "sandnessjoen",
+   "name": "Sandnessjøen",
+   "town": true,
+   "lat": 66.021706,
+   "lon": 12.631341,
+   "start": {
+    "name": "Sandnessjøen bussterminal",
+    "kind": "terminal",
+    "lat": 66.023072,
+    "lon": 12.637259,
+    "nsr": "NSR:StopPlace:51542",
+    "accessKm": 0.9
+   }
+  },
+  {
+   "id": "trofors",
+   "name": "Trofors",
+   "town": false,
+   "lat": 65.536983,
+   "lon": 13.405478
+  },
+  {
+   "id": "majavatn",
+   "name": "Majavatn",
+   "town": false,
+   "lat": 65.169975,
+   "lon": 13.389923
+  },
+  {
+   "id": "namsskogan",
+   "name": "Namsskogan",
+   "town": false,
+   "lat": 64.926981,
+   "lon": 13.158139
+  },
+  {
+   "id": "grong",
+   "name": "Grong",
+   "town": true,
+   "lat": 64.463836,
+   "lon": 12.311158,
+   "start": {
+    "name": "Grong stasjon",
+    "kind": "station",
+    "lat": 64.458034,
+    "lon": 12.337354,
+    "nsr": "NSR:StopPlace:59687",
+    "accessKm": 2.1
+   }
+  },
+  {
+   "id": "snasa",
+   "name": "Snåsa",
+   "town": false,
+   "lat": 64.245288,
+   "lon": 12.381134
+  },
+  {
+   "id": "steinkjer",
+   "name": "Steinkjer",
+   "town": true,
+   "lat": 64.014892,
+   "lon": 11.495349,
+   "start": {
+    "name": "Steinkjer stasjon",
+    "kind": "terminal",
+    "lat": 64.012693,
+    "lon": 11.495326,
+    "nsr": "NSR:StopPlace:58947",
+    "accessKm": 0.8
+   }
+  },
+  {
+   "id": "levanger",
+   "name": "Levanger",
+   "town": true,
+   "lat": 63.746051,
+   "lon": 11.299621,
+   "start": {
+    "name": "Levanger stasjon",
+    "kind": "station",
+    "lat": 63.744904,
+    "lon": 11.300232,
+    "nsr": "NSR:StopPlace:58935",
+    "accessKm": 0.4
+   }
+  },
+  {
+   "id": "stjordal",
+   "name": "Stjørdal",
+   "town": true,
+   "lat": 63.4692,
+   "lon": 10.917983,
+   "start": {
+    "name": "Stjørdal stasjon",
+    "kind": "station",
+    "lat": 63.469924,
+    "lon": 10.913988,
+    "nsr": "NSR:StopPlace:58948",
+    "accessKm": 0.4
+   }
+  },
+  {
+   "id": "trondheim",
+   "name": "Trondheim",
+   "town": true,
+   "lat": 63.430838,
+   "lon": 10.395161,
+   "start": {
+    "name": "Trondheim S",
+    "kind": "terminal",
+    "lat": 63.435998,
+    "lon": 10.39912,
+    "nsr": "NSR:StopPlace:59977",
+    "accessKm": 1.1
+   }
+  },
+  {
+   "id": "sulitjelma",
+   "name": "Sulitjelma",
+   "town": true,
+   "lat": 67.12401,
+   "lon": 16.077677,
+   "start": {
+    "name": "Sulitjelma skole",
+    "kind": "stop",
+    "lat": 67.134141,
+    "lon": 16.070008,
+    "nsr": "NSR:StopPlace:51400",
+    "accessKm": 3.1
+   }
+  },
+  {
+   "id": "straumen",
+   "name": "Straumen",
+   "town": false,
+   "lat": 67.35385,
+   "lon": 15.600442
+  },
+  {
+   "id": "kobbelv",
+   "name": "Kobbelv",
+   "town": false,
+   "lat": 67.582572,
+   "lon": 15.88116
+  },
+  {
+   "id": "ulsvag",
+   "name": "Ulsvåg",
+   "town": false,
+   "lat": 68.113363,
+   "lon": 15.830673
+  },
+  {
+   "id": "bognes",
+   "name": "Bognes",
+   "town": true,
+   "lat": 68.22349,
+   "lon": 16.072455,
+   "note": "Ferry quay; E6 continues north by ferry only",
+   "start": {
+    "name": "Bognes ferjekai",
+    "kind": "open",
+    "lat": 68.22349,
+    "lon": 16.072455,
+    "nsr": "NSR:StopPlace:58671",
+    "accessKm": 0.0
+   }
+  }
+ ],
+ "edges": [
+  {
+   "a": "salten_hub",
+   "b": "loding",
+   "km": 17.7,
+   "road": "Rv80"
+  },
+  {
+   "a": "loding",
+   "b": "fauske",
+   "km": 36.4,
+   "road": "Rv80"
+  },
+  {
+   "a": "loding",
+   "b": "saltstraumen",
+   "km": 12.7,
+   "road": "Rv17"
+  },
+  {
+   "a": "saltstraumen",
+   "b": "inndyr",
+   "km": 62.6,
+   "road": "Rv17"
+  },
+  {
+   "a": "inndyr",
+   "b": "ornes",
+   "km": 42.8,
+   "road": "Rv17"
+  },
+  {
+   "a": "ornes",
+   "b": "glomfjord",
+   "km": 18.9,
+   "road": "Rv17"
+  },
+  {
+   "a": "fauske",
+   "b": "rognan",
+   "km": 31.6,
+   "road": "E6"
+  },
+  {
+   "a": "rognan",
+   "b": "storjord",
+   "km": 36.6,
+   "road": "E6"
+  },
+  {
+   "a": "storjord",
+   "b": "junkerdal",
+   "km": 8.2,
+   "road": "Rv77"
+  },
+  {
+   "a": "storjord",
+   "b": "lonsdal",
+   "km": 12.7,
+   "road": "E6"
+  },
+  {
+   "a": "lonsdal",
+   "b": "polar",
+   "km": 23.7,
+   "road": "E6"
+  },
+  {
+   "a": "polar",
+   "b": "storforshei",
+   "km": 56.1,
+   "road": "E6"
+  },
+  {
+   "a": "storforshei",
+   "b": "mo",
+   "km": 26.1,
+   "road": "E6"
+  },
+  {
+   "a": "mo",
+   "b": "korgen",
+   "km": 39.1,
+   "road": "E6"
+  },
+  {
+   "a": "korgen",
+   "b": "mosjoen",
+   "km": 47.5,
+   "road": "E6"
+  },
+  {
+   "a": "mosjoen",
+   "b": "sandnessjoen",
+   "km": 63.3,
+   "road": "Rv78"
+  },
+  {
+   "a": "mosjoen",
+   "b": "trofors",
+   "km": 41.9,
+   "road": "E6"
+  },
+  {
+   "a": "trofors",
+   "b": "majavatn",
+   "km": 47.3,
+   "road": "E6"
+  },
+  {
+   "a": "majavatn",
+   "b": "namsskogan",
+   "km": 32.7,
+   "road": "E6"
+  },
+  {
+   "a": "namsskogan",
+   "b": "grong",
+   "km": 72.2,
+   "road": "E6"
+  },
+  {
+   "a": "grong",
+   "b": "snasa",
+   "km": 30.1,
+   "road": "E6"
+  },
+  {
+   "a": "snasa",
+   "b": "steinkjer",
+   "km": 56.2,
+   "road": "E6"
+  },
+  {
+   "a": "steinkjer",
+   "b": "levanger",
+   "km": 41.2,
+   "road": "E6"
+  },
+  {
+   "a": "levanger",
+   "b": "stjordal",
+   "km": 42.8,
+   "road": "E6"
+  },
+  {
+   "a": "stjordal",
+   "b": "trondheim",
+   "km": 33.9,
+   "road": "E6"
+  },
+  {
+   "a": "fauske",
+   "b": "sulitjelma",
+   "km": 40.9,
+   "road": "Fv830"
+  },
+  {
+   "a": "fauske",
+   "b": "straumen",
+   "km": 16.1,
+   "road": "E6"
+  },
+  {
+   "a": "straumen",
+   "b": "kobbelv",
+   "km": 44.9,
+   "road": "E6"
+  },
+  {
+   "a": "kobbelv",
+   "b": "ulsvag",
+   "km": 88.3,
+   "road": "E6"
+  },
+  {
+   "a": "ulsvag",
+   "b": "bognes",
+   "km": 22.3,
+   "road": "E6"
+  }
+ ]
+}
