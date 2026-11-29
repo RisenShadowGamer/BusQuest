@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="mod/ui/modules/apps/BusQuestPhone/busquest_logo.png" alt="BusQuest logo" width="360">
+  <img src="mod/ui/modules/apps/BusQuestPhone/busquest_banner.jpg" alt="BusQuest: real roads, real routes, your bus career" width="100%">
 </p>
 
 <h1 align="center">BusQuest: Tours, Routes & Challenges</h1>
 
 <p align="center">
   A bus career for <b>BeamNG.drive</b> — real bus lines, real stops and real roads, anywhere in the world on <b>BeamNG.Earth</b>.<br>
-  Created by <b>Shadow</b> · Current version <b>1.9.9</b> · <b>Early beta</b><br>
+  Created by <b>Shadow</b> · Current version <b>1.9.10</b> · <b>Early beta</b><br>
   <i>Made with help of AI</i>
 </p>
 
@@ -53,7 +53,7 @@ BusQuest only builds routes on roads that exist in the loaded map. It never inve
 ## Installation
 
 1. Download the latest release zip (or this repository's `mod/` folder, zipped).
-2. Put `BusQuest_Tours_Routes_Challenges_v1.9.9.zip` **as it is** (don't unzip it) into your BeamNG mods folder:
+2. Put `BusQuest_Tours_Routes_Challenges_v1.9.10.zip` **as it is** (don't unzip it) into your BeamNG mods folder:
    `%LOCALAPPDATA%\BeamNG\BeamNG.drive\current\mods\`
 3. Start BeamNG.drive and add the **BusQuest Phone** app from the UI Apps menu.
 4. **Recommended:** set up the BusQuest helper so you get real bus lines and the worldwide search. See below.

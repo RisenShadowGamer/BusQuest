@@ -137,7 +137,7 @@ angular.module('beamng.apps')
     <path d="M0 214 C 260 185, 540 222, 900 196" stroke="#f5b92e" stroke-width="2" stroke-dasharray="14 12" fill="none" opacity="0.8"/>
    </svg>
    <div class="bq-head">
-    <img class="bq-logo" src="/ui/modules/apps/BusQuestPhone/busquest_logo.png" alt="BusQuest">
+    <img class="bq-logo" src="/ui/modules/apps/BusQuestPhone/busquest_banner.jpg" alt="BusQuest">
     <div class="bq-headtxt">
     <div class="bq-sub">Tours, Routes &amp; Challenges</div>
     <div class="bq-credit">Created by Shadow · v{{s.welcome.version}}</div>
@@ -442,7 +442,7 @@ angular.module('beamng.apps')
   <div class="bbp-screen" ng-if="!s.job && !s.summary">
     <!-- main menu -->
     <div ng-if="ui.tab=='home' && ui.screen=='menu'">
-      <img class="bbp-logo" src="/ui/modules/apps/BusQuestPhone/busquest_logo.png" alt="BusQuest">
+      <img class="bbp-logo" src="/ui/modules/apps/BusQuestPhone/busquest_banner.jpg" alt="BusQuest">
       <div class="bbp-title">Bus Jobs</div>
       <div class="bbp-rank-line" ng-if="s.career" ng-click="go('profile')"><span class="bbp-lv">Lv {{s.career.level}}</span> <span class="bbp-rank-badge" ng-class="'lv' + rankTier(s.career.level)">{{s.career.rank}}</span> <small>Reputation {{s.career.reputation}}</small></div>
       <div class="bbp-loc">📍 {{s.location ? s.location.label : 'Locating…'}}<small ng-if="s.location && s.location.onEarth"> · BeamNG.Earth</small></div>
