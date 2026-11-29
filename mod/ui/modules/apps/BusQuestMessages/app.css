@@ -1,0 +1,25 @@
+/* BusQuest Messages: charcoal cards, a coloured edge and icon per kind, white text */
+.bqm-wrap { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+  font-family: 'Segoe UI', Roboto, sans-serif; }
+.bqm-toast { position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 14px 13px 12px; overflow: hidden;
+  background: linear-gradient(90deg, rgba(27,29,33,.96), rgba(22,24,28,.93)); border: 1px solid #34373d; border-left: 4px solid var(--c);
+  border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.45); color: #f3f4f6; pointer-events: auto; cursor: pointer;
+  animation: bqm-in .25s ease-out; --c: #2f8cff; --bg: rgba(47,140,255,.18); }
+.bqm-toast.good { --c: #34c26b; --bg: rgba(52,194,107,.18); }
+.bqm-toast.warn { --c: #f5a524; --bg: rgba(245,165,36,.18); }
+.bqm-toast.stop { --c: #f07a1a; --bg: rgba(240,122,26,.18); }
+.bqm-toast.route { --c: #2ec4d6; --bg: rgba(46,196,214,.18); }
+.bqm-toast.leaving { animation: bqm-out .26s ease-in forwards; }
+.bqm-icon { flex: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--bg); color: var(--c); font-weight: 800; font-size: 16px; border: 1px solid var(--c); }
+.bqm-main { min-width: 0; flex: 1; }
+.bqm-tag { font-size: 10px; letter-spacing: 1.6px; font-weight: 700; color: #aeb3bc; margin-bottom: 2px; }
+.bqm-tag span { color: var(--c); margin-left: 4px; }
+.bqm-text { font-size: 15px; line-height: 1.35; font-weight: 500; }
+.bqm-time { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--c); opacity: .7;
+  transform-origin: left; animation-name: bqm-time; animation-timing-function: linear; animation-fill-mode: forwards; }
+.bqm-preview { align-self: flex-start; font-size: 12px; color: #d7d9de; background: rgba(27,29,33,.75); border: 1px dashed #454950;
+  border-radius: 10px; padding: 8px 12px; }
+@keyframes bqm-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes bqm-out { to { opacity: 0; transform: translateX(16px); } }
+@keyframes bqm-time { from { transform: scaleX(1); } to { transform: scaleX(0); } }

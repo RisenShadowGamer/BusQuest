@@ -37,6 +37,7 @@ BusQuest turns BeamNG.drive into a bus-driving career built around **driving wel
 - **Worldwide**: search any town or city and travel there. **Your career stays the same** wherever you go.
 - **Works on other maps too**: local routes on any map's roads.
 - **Realistic tickets (optional, unreleased)**: passengers ask for a stop, you issue or reject each ticket in the **BusQuest Ticket Machine** app, one passenger at a time, and they get off at their stop. The default passenger system stays the default. Not yet tested in game; see [CHANGELOG.md](CHANGELOG.md).
+- **BusQuest Messages (unreleased)**: BusQuest's messages as styled cards in their own app, colour-coded for stops, route, warnings and good news.
 - **Optional extras** (separate mods, not included):
   - The **Marcopolo Paradiso G8 1800 DD** tour bus.
   - **WayLine** destination signs and stop announcements.

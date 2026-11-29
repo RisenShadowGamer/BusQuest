@@ -14,8 +14,10 @@ Built and checked with automated simulations; **not yet tested in game**. The ve
 - Sequential passenger boarding in ticketed mode (one passenger at a time).
 - Individual destination-based passenger drop-off.
 - Persistent ticketing mode setting.
+- BusQuest Messages UI App: BusQuest's messages as styled cards (colour and icon per kind: stop, route, note, info, good). Without the app, BeamNG's normal messages are used.
 
 ### Improved
+- Each BusQuest message is shown once (it appeared twice: BeamNG's message and BeamNG.Earth's notification).
 - Passenger queue processing.
 - Passenger destination tracking.
 - Ticketed trip save/resume compatibility.

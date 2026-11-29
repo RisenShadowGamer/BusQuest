@@ -1,0 +1,17 @@
+{
+  "name": "BusQuest Messages",
+  "author": "Shadow",
+  "version": "1.0.0",
+  "description": "BusQuest: stop, route and passenger messages in BusQuest's style (without this app BeamNG's normal messages are used)",
+  "directive": "busQuestMessages",
+  "domElement": "<bus-quest-messages></bus-quest-messages>",
+  "css": {
+    "width": "440px",
+    "height": "250px",
+    "top": "70px",
+    "left": "36%"
+  },
+  "types": [
+    "ui.apps.categories.gameplay"
+  ]
+}

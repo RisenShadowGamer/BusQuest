@@ -129,6 +129,9 @@ Good to know:
 - A saved ticketed trip keeps every passenger with their ticket. Passengers still queuing without a ticket when you save stay at the stop.
 - With WayLine, WayLine still shows the line and announces the stops; the Ticket Machine only handles passengers.
 
+## Optional: BusQuest Messages (new)
+Add the **BusQuest Messages** app from the UI Apps menu and BusQuest's messages ("Stopped at …", "Doors closed …", level-ups, warnings) appear there as BusQuest-style cards: orange for stops, blue-green for the route, amber for warnings, green for good news. Click one to close it. It opens near the top of the screen; move and resize it like any app. Without the app you get BeamNG's normal messages, as before.
+
 ## Trip report, money and career
 - **Trip report** after every completed job:
   - **The trip:** passengers delivered, route completion, damage (if the game reports it) and fuel used (if the bus reports it).

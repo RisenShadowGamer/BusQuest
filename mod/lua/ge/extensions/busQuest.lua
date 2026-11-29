@@ -134,10 +134,33 @@ local function gamePos(a, lat, lon, h)
   return toVec(x, y, z)
 end
 
-local function msg(text, secs)
+-- Messages. With the "BusQuest Messages" UI app on screen (it reports in every few seconds) they show there, in
+-- BusQuest's own style, once. Without it: BeamNG's normal message (and BeamNG.Earth's) as before, so nothing is missed.
+local toastClock, toastSeen, toastId = 0, -1000, 0
+local TOAST_KINDS = {
+  { 'warn', { 'before departing', 'Stand still', 'still getting', 'not unlocked', 'not used', 'is full', 'Wait before',
+    'already', 'failed', 'Could not', 'not on the way', 'complain', 'Finish or end', 'Unknown', 'too far', 'not found' } },
+  { 'good', { 'complete', 'Achievement', 'Level ', 'Everyone is', 'resumed', 'Welcome', 'Back in your', 'career continues' } },
+  { 'stop', { 'Stopped at', ' off, ', 'Doors open', 'Doors closed', 'passengers on board', 'get off at', 'waiting for a ticket' } },
+  { 'route', { 'Line ', 'Drive to', 'Not in service', 'Challenge:', 'Skipped', 'Next:', ' of ' } },
+}
+local function toastKind(text)
+  for _, k in ipairs(TOAST_KINDS) do
+    for _, w in ipairs(k[2]) do if text:find(w, 1, true) then return k[1] end end
+  end
+  return 'info'
+end
+local function msg(text, secs, kind)
+  text = tostring(text or '')
+  if guihooks and toastClock - toastSeen < 6 then
+    toastId = toastId + 1
+    guihooks.trigger('BusQuestToast', { id = toastId, text = text, secs = secs or 5, kind = kind or toastKind(text) })
+    return
+  end
+  -- once: BeamNG's own message (BeamNG.Earth's notify showed the same text a second time); Earth's only without it
+  if ui_message then ui_message(text, secs or 5, 'busQuest', 'directions_bus') return end
   local a = api()
   if a and a.notify then pcall(a.notify, text, secs or 5) end
-  if ui_message then ui_message(text, secs or 5, 'busQuest', 'directions_bus') end
 end
 
 local function fmtTime(s)
@@ -2936,7 +2959,11 @@ function M.onExtensionUnloaded()
   apiHandles = {}
 end
 
+-- the BusQuest Messages app is on screen (called by the app every few seconds)
+function M.toastAlive() toastSeen = toastClock end
+
 function M.onUpdate(dtReal, dtSim)
+  toastClock = toastClock + (dtReal or 0)
   hookEarth()
   local SE = seatsMod()
   if SE then pcall(SE.tick, dtReal) end
