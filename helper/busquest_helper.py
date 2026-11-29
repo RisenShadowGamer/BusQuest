@@ -38,7 +38,7 @@ import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "1.0.3"
+VERSION = "1.0.4"
 APP = "busquest-helper"
 DEFAULT_PORT = 47830
 USER_AGENT = "BusQuest-helper/%s (BeamNG.drive bus career companion; +https://github.com)" % VERSION
@@ -55,6 +55,13 @@ RETRY_FAILED_S = 60
 BUS_CELL = 0.1            # one Overpass request per 0.1-degree cell for bus lines
 STOP_ROLES = ("stop", "stop_entry_only", "stop_exit_only")
 PLATFORM_ROLES = ("platform", "platform_entry_only", "platform_exit_only")
+
+
+def is_stop_node(tags):
+    """a node tagged as a bus stop / platform / stop position (routes mapped the older way list their stops as nodes
+    with an empty role, e.g. Durham Region Transit in Ontario; reported on Discord, helper 1.0.4)"""
+    return (tags.get("highway") == "bus_stop" or tags.get("public_transport") in ("platform", "stop_position", "stop")
+            or tags.get("amenity") == "bus_station")
 PLACE_KINDS = {"city", "town", "village", "hamlet", "suburb", "borough", "municipality", "quarter", "locality"}
 
 
@@ -144,11 +151,17 @@ def parse_buslines(data):
         tags = rel.get("tags", {})
         stops = []
         for m in rel.get("members", []):
-            if m.get("role") not in roles or m.get("type") not in ("node", "way"):
+            role = m.get("role") or ""
+            if m.get("type") not in ("node", "way"):
                 continue
             pt = points.get((m["type"], m.get("ref")))
             if not pt:
                 continue
+            if role not in roles:
+                # older mapping: the stops are member nodes without a role; only nodes tagged as stops count
+                # (empty-role ways are the road itself, never stops)
+                if role != "" or m["type"] != "node" or not is_stop_node(pt[2]):
+                    continue
             name = pt[2].get("name") or pt[2].get("name:en")
             if not name:
                 continue  # an unnamed stop position: its platform (next member) carries the name
@@ -402,8 +415,8 @@ class App:
         query = ('[out:json][timeout:120];rel[type=route][route=bus](%.4f,%.4f,%.4f,%.4f)->.r;.r out body;'
                  'node(r.r);out body;way(r.r:"platform");out tags center;' % (s, w, n, e))
         # "v3": answers saved by older helpers are not used again (1.0.0 dropped lines with unnamed stop positions)
-        # "v4" (1.0.3): an area OpenStreetMap had no lines for is asked again, now with Entur as the Norwegian fallback
-        r = self.store.get("buslines", "v4_%d_%d" % (r0, c0), lambda: self._buslines_work(query, lat, lon, (s, w, n, e)))
+        # "v5" (1.0.4): areas are read again, now also routes whose stops have no role (e.g. Durham Region, Ontario)
+        r = self.store.get("buslines", "v5_%d_%d" % (r0, c0), lambda: self._buslines_work(query, lat, lon, (s, w, n, e)))
         d = r.get("data") or {}
         lines = d.get("lines", []) if isinstance(d, dict) else d
         # nearest lines first (by their nearest stop)

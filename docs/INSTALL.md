@@ -1,8 +1,8 @@
-# Installing BusQuest: Tours, Routes & Challenges v1.10.0 (by Shadow)
+# Installing BusQuest: Tours, Routes & Challenges v1.10.1 (by Shadow)
 
 1. **Install BeamNG.Earth** (version 1.8 or newer) if you haven't already.
 2. **Remove older versions.** Delete every older `BusQuest_*.zip` from your BeamNG `mods` folder. Two versions at the same time will conflict.
-3. **Copy the mod.** Put `BusQuest_Tours_Routes_Challenges_v1.10.0.zip` into your BeamNG user folder's `mods` folder (the same folder BeamNG.Earth's zip is in). **Don't unzip it.** You can open the user folder from the BeamNG launcher ("Manage User Folder" / "Open User Folder").
+3. **Copy the mod.** Put `BusQuest_Tours_Routes_Challenges_v1.10.1.zip` into your BeamNG user folder's `mods` folder (the same folder BeamNG.Earth's zip is in). **Don't unzip it.** You can open the user folder from the BeamNG launcher ("Manage User Folder" / "Open User Folder").
 4. **Start the game** and load **Freeroam → BeamNG.Earth**.
 5. **Add the phone:** press **Esc → UI Apps** (or **Ctrl+E**), search for **BusQuest Phone**, and drag it onto the screen.
 6. **Welcome menu:** on your first start the BusQuest welcome menu opens. Type any town or city in the world (e.g. *Bergen*) or choose your current location, then press **Start Career**. (Optional: start the BusQuest helper first, see below, for every town and village and real bus lines.)
@@ -16,7 +16,7 @@ Want to drive tours in the Marcopolo Paradiso G8 1800 DD? It is a separate commu
 Install **WayLine** (Bus Display Controller 2) from BeamNG's mod repository like any mod. BusQuest finds it by itself: the normal city bus gets WayLine's signs, and lines and stops are sent to it. Add the **WayLine** app from the UI Apps menu for voice announcements. Turn it off on the phone in Settings if you don't want it.
 
 ## The BusQuest helper (optional, recommended)
-**Updating from an older helper?** Replace `busquest_helper.py` with the new one (1.0.3) and restart it in BeamNG.Earth's Add-ons. 1.0.3 loads Norway's real bus lines from Entur where OpenStreetMap has none (for example Stavanger); 1.0.0 missed the bus lines of many cities. The phone's Settings shows the helper's version.
+**Updating from an older helper?** Replace `busquest_helper.py` with the new one (1.0.4) and restart it in BeamNG.Earth's Add-ons. 1.0.4 also reads bus routes mapped the older way (for example Oshawa, Canada); 1.0.3 loads Norway's real bus lines from Entur where OpenStreetMap has none (for example Stavanger); 1.0.0 missed the bus lines of many cities. The phone's Settings shows the helper's version.
 
 The game can't go online by itself, so BusQuest has a small helper program that fetches real data from OpenStreetMap: every town in the world for the search, real bus lines in any city, towns for regional tours and sights for sightseeing tours. BeamNG.Earth runs it with its own Python, so you don't need to install anything else.
 

@@ -2,6 +2,12 @@
 
 All notable changes to BusQuest. The full development history, with how each version was tested, is in `docs/PROJECT_PLAN.md`.
 
+## [1.10.1] - 2026-11-29
+### Fixed
+- Local bus lines missing in cities whose routes are mapped the older way in OpenStreetMap (stops listed without a role), for example Durham Region Transit in Oshawa, Ontario. Only intercity lines (such as GO Transit to Toronto) showed up there. Needs BusQuest helper 1.0.4 (included); areas already loaded are read again.
+### Added
+- The phone tells you when your BusQuest helper is older than 1.0.4.
+
 ## [1.10.0] - 2026-11-29
 
 Checked with automated simulations; early test builds have been run in game by the author. Please report anything odd as a GitHub issue.
