@@ -125,7 +125,27 @@ function M.setNearby(name, lines, info)
     description = entur and 'Bus lines around you from Entur (Norway’s national timetable data).' or 'Bus lines around you from OpenStreetMap.',
     operator = '', hubs = {}, routes = {}, byId = {}, dynamic = true, country = info and info.country, region = info and info.region,
     source = entur and 'entur' or 'osm' }
-  for _, l in ipairs(lines) do
+  -- Big networks have far more lines in the area than the phone shows (NEARBY_MAX). Keep the ones that come closest
+  -- to you (nearest stop to info.lat/lon), not the first ones by number: in Oshawa the first 24 by number were
+  -- Durham's regional and night lines, and the town's own lines were left out (v1.10.2).
+  local plat, plon = info and tonumber(info.lat), info and tonumber(info.lon)
+  local ranked = {}
+  for i, l in ipairs(lines) do
+    local near = math.huge
+    if plat and plon and type(l) == 'table' and type(l.stops) == 'table' then
+      for _, st in ipairs(l.stops) do
+        local la, lo = type(st) == 'table' and tonumber(st[2] or st.lat), type(st) == 'table' and tonumber(st[3] or st.lon)
+        if la and lo then near = math.min(near, hav(plat, plon, la, lo)) end
+      end
+    end
+    ranked[#ranked + 1] = { l = l, near = near, i = i }
+  end
+  if plat and plon then
+    table.sort(ranked, function(a, b) if a.near ~= b.near then return a.near < b.near end return a.i < b.i end)
+  end
+  local picked = {}
+  for _, r in ipairs(ranked) do picked[#picked + 1] = r.l end
+  for _, l in ipairs(picked) do
     if #city.routes >= M.NEARBY_MAX then break end
     local stops = {}
     for _, st in ipairs(type(l.stops) == 'table' and l.stops or {}) do
@@ -147,6 +167,18 @@ function M.setNearby(name, lines, info)
     end
   end
   if #city.routes == 0 then return 0 end
+  -- shown by line number (natural order: 2, 10, 401, 900, 900B, N1)
+  local function key(r)
+    local n, rest = tostring(r.ref):match('^(%d+)(.*)$')
+    return n and tonumber(n) or math.huge, n and rest or tostring(r.ref)
+  end
+  table.sort(city.routes, function(a, b)
+    local an, ar = key(a)
+    local bn, br = key(b)
+    if an ~= bn then return an < bn end
+    if ar ~= br then return ar < br end
+    return a.id < b.id
+  end)
   cities[M.NEARBY] = city
   table.insert(cityOrder, 1, M.NEARBY)
   return #city.routes

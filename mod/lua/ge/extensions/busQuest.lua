@@ -9,7 +9,7 @@ M.dependencies = { 'busQuest_tripState', 'busQuest_distance', 'busQuest_cityRout
   'busQuest_startLocations', 'busQuest_localRoutes', 'busQuest_mapAdapter', 'busQuest_regionalRoutes',
   'busQuest_helper', 'busQuest_sightseeing', 'busQuest_driverSkill', 'busQuest_tourBuses', 'busQuest_career', 'busQuest_seats' }
 
-local VERSION = '1.10.1'
+local VERSION = '1.10.2'
 local LOG = 'busQuest'
 local STATS_FILE = '/settings/busQuest/stats.json'
 local SETTINGS_FILE = '/settings/busQuest/settings.json'
@@ -2099,7 +2099,8 @@ function M.loadNearbyLines(force)
       local ep = now.earthPlace or {}
       local name = ep.place or (now.label and now.label:match('^Near ([^·]+)')) or 'Nearby'
       name = name:gsub('%s+$', '')
-      nearbySel.n = C.setNearby(name, data.lines, { country = now.country, region = now.region, source = data.source })
+      nearbySel.n = C.setNearby(name, data.lines, { country = now.country, region = now.region, source = data.source,
+        lat = now.lat or L.lat, lon = now.lon or L.lon })
       nearbySel.stats = type(data.stats) == 'table' and data.stats or nil
       nearbySel.source = data.source == 'entur' and 'entur' or 'osm'
       nearbySel.state = nearbySel.n > 0 and 'ready' or 'none'
