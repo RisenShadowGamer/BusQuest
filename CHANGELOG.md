@@ -2,6 +2,10 @@
 
 All notable changes to BusQuest. The full development history, with how each version was tested, is in `docs/PROJECT_PLAN.md`.
 
+## [1.10.9] - 2026-11-30
+### Fixed
+- The bus could spawn inside the bus stop shelter. Just after the teleport BeamNG's road map is often still loading, so no road was found and the bus stayed at the stop's own point, which is now the shelter (helper 1.0.5). BusQuest now waits up to about 3 seconds for the road, then places the bus in your driving lane (right side, or left where traffic drives on the left) instead of on the centre line, facing along the road towards the next stop.
+
 ## [1.10.8] - 2026-11-30
 ### Added
 - Turn-around heads-up. When the next stop is behind you as you drive off, BusQuest says so ("Heads-up: the next stop, ..., is behind you. Turn around when it is safe."). At the end of the line, when a longer trip goes on in the other direction, it tells you before you leave the last stop's direction. Suggested by RallyCanada9WRX.

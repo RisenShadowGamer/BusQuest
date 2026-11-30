@@ -9,7 +9,7 @@ M.dependencies = { 'busQuest_tripState', 'busQuest_distance', 'busQuest_cityRout
   'busQuest_startLocations', 'busQuest_localRoutes', 'busQuest_mapAdapter', 'busQuest_regionalRoutes',
   'busQuest_helper', 'busQuest_sightseeing', 'busQuest_driverSkill', 'busQuest_tourBuses', 'busQuest_career', 'busQuest_seats' }
 
-local VERSION = '1.10.8'
+local VERSION = '1.10.9'
 local LOG = 'busQuest'
 local STATS_FILE = '/settings/busQuest/stats.json'
 local SETTINGS_FILE = '/settings/busQuest/settings.json'
@@ -932,6 +932,7 @@ end
 
 -- Put the bus on the nearest bus-wide road (within maxM, default CFG.spawnRoadM) facing along the road towards the
 -- next stop; without a road there, face the stop where it stands (as before 1.9.6). Starts the spawn damage grace.
+local drivesLeft -- below (stops on your side of the road)
 local function faceNextStop(a, veh, target, atPos, maxM)
   local nxt = target or (job and job.stops[2])
   if not veh then return end
@@ -940,7 +941,17 @@ local function faceNextStop(a, veh, target, atPos, maxM)
   local okR, spot = pcall(busRoadSpot, pos, tpos, maxM or CFG.spawnRoadM)
   spot = okR and spot or nil
   local dir = spot and spot.dir
-  if spot then pos = spot.pos + vec3(0, 0, 0.2) end -- the road surface; a little higher so it settles onto it
+  if spot then
+    pos = spot.pos + vec3(0, 0, 0.2) -- the road surface; a little higher so it settles onto it
+    -- in your lane, not on the centre line (two-way roads): right of the way you face, left where traffic drives
+    -- on the left (v1.10.9)
+    if dir and not spot.oneWay then
+      local off = math.min(math.max((spot.radius or 3) * 0.5, 1.2), 3.5)
+      local sx, sy = dir.y, -dir.x
+      if drivesLeft and drivesLeft() then sx, sy = -sx, -sy end
+      pos = pos + vec3(sx * off, sy * off, 0)
+    end
+  end
   if not dir and tpos then
     local v = vec3(tpos.x - pos.x, tpos.y - pos.y, 0)
     if v:length() >= 1 then dir = v:normalized() end
@@ -971,7 +982,7 @@ for _, c in ipairs({ 'United Kingdom', 'UK', 'Ireland', 'Japan', 'Australia', 'N
   'Suriname', 'Fiji', 'Papua New Guinea', 'Brunei', 'Bhutan', 'Timor-Leste', 'Isle of Man', 'Jersey', 'Guernsey' }) do
   LEFT_TRAFFIC[c:lower()] = true
 end
-local function drivesLeft()
+drivesLeft = function()
   local L = locationMod and locationMod()
   local ok, loc = pcall(function() return L and L.get() end)
   local c = ok and type(loc) == 'table' and loc.country
@@ -1455,10 +1466,19 @@ local function updateJob(dt, a)
   if job.phase == 'spawning' then
     if job.phaseT < 0.5 then return end
     if job.teleport and not job.preSnapped then
-      -- the bus replaces your vehicle where it stands: first move that onto the road (away from the stop shelter)
-      job.preSnapped = true
+      -- the bus replaces your vehicle where it stands: first move that onto the road (away from the stop shelter).
+      -- Just after a teleport BeamNG's road map can still be loading: try again for up to 2 s (v1.10.9)
       local cur = playerVeh()
-      if cur then pcall(faceNextStop, a, cur, startTarget()) job.phaseT = 0.2 return end
+      local okF, spot = false, nil
+      if cur then okF, spot = pcall(faceNextStop, a, cur, startTarget()) end
+      job.snapTries = (job.snapTries or 0) + 1
+      if (okF and spot) or not cur or job.snapTries >= 5 or not (rawget(_G, 'map') and map.getMap) then -- no road map at all: nothing to wait for
+        job.preSnapped = true
+        job.phaseT = 0.2
+      else
+        job.phaseT = 0 -- 0.5 s until the next try
+      end
+      return
     end
     local wantModel, wantCfg = jobBus(job.mode)
     local okS, veh = pcall(spawnBus, wantModel, wantCfg)
@@ -1496,7 +1516,11 @@ local function updateJob(dt, a)
       msg(('Not in service — drive from %s to the first stop: %s'):format(sp.name, job.stops[1].name), 6)
       return
     end
-    if job.teleport then faceNextStop(a, playerVeh()) else pcall(settleInPlace, a, playerVeh()) end
+    if job.teleport then
+      local okF, spot = pcall(faceNextStop, a, playerVeh())
+      job.orientTries = (job.orientTries or 0) + 1
+      if not (okF and spot) and job.orientTries < 3 and rawget(_G, 'map') and map.getMap then job.phaseT = 0.5 return end -- the road map is loading (1 s more)
+    else pcall(settleInPlace, a, playerVeh()) end
     if job.mode == 'challenge' then
       job.stops[1].done = true
       local _, n = servePassengers(job.stops[1], false) -- a group boards for the trip
