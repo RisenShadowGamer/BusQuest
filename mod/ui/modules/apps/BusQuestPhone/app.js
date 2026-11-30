@@ -428,10 +428,11 @@ angular.module('beamng.apps')
     </div>
 
     <div class="bbp-stops">
+      <div class="bbp-more" ng-if="s.job.mode!='challenge' && s.job.idx > 1" style="opacity:1"><b>Next: stop {{s.job.idx - 1}} of {{s.job.total}}</b></div>
       <div class="bbp-more" ng-if="s.job.moreBefore">⋮</div>
       <div class="bbp-stop" ng-repeat="st in s.job.stops" ng-class="{done: st.done, cur: st.current}">
         <span class="dot" ng-style="{borderColor: s.job.color, background: st.done ? s.job.color : ''}"></span>
-        <span class="name">{{st.name}}</span>
+        <span class="name"><small class="muted" ng-if="st.n > 0">{{st.n}}.</small> {{st.name}}</span>
         <span class="tag" ng-if="st.first">start</span>
         <span class="tag" ng-if="st.last">end</span>
       </div>

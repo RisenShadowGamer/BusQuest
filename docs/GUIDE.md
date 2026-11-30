@@ -1,4 +1,4 @@
-# BusQuest: Tours, Routes & Challenges — v1.10.5
+# BusQuest: Tours, Routes & Challenges — v1.10.6
 *Created by Shadow* · a bus career for BeamNG.drive
 
 A bus career for BeamNG.drive on **BeamNG.Earth**. You drive buses on real roads with real bus stops, and take on famous difficult roads all over the world. Everything is controlled from the in-game **BusQuest Phone**.

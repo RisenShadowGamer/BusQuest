@@ -116,6 +116,50 @@ end
 -- bundled cities. lines: { {id, ref, name, from, to, colour, operator, km, stops = {{name, lat, lon}, ...}}, ... }
 M.NEARBY = 'nearby'
 M.NEARBY_MAX = 24
+-- ---------------------------------------------------------------- one direction only (v1.10.6)
+-- Some lines (older OpenStreetMap mapping, e.g. Durham Region Transit in Oshawa) list the stops of both directions in
+-- one line: "Simcoe NB @ Beatrice", "Simcoe SB @ Beatrice", "Centre SB @ Gibb" (a one-way pair) ... Driving it took
+-- you down side streets to the other direction's stops and back. When stop names carry a direction (NB/SB/EB/WB,
+-- Northbound/Southbound/Eastbound/Westbound), a stop whose direction points against the way the line goes there is
+-- dropped. The way the line goes = from the stop two before to the stop two after. Lines without these words are
+-- left as they are; nothing is dropped if fewer than two stops carry a direction or too few stops would be left.
+local DIR_WORDS = { northbound = 0, eastbound = 90, southbound = 180, westbound = 270 }
+local DIR_ABBR = { NB = 0, EB = 90, SB = 180, WB = 270 }
+local function stopDirection(name)
+  if type(name) ~= 'string' then return nil end
+  local low = name:lower()
+  for w, b in pairs(DIR_WORDS) do if low:find('%f[%a]' .. w .. '%f[%A]') then return b end end
+  for w, b in pairs(DIR_ABBR) do
+    if name:find('%f[%w]' .. w .. '%f[%W]') or name:find('%f[%w]' .. w:sub(1, 1) .. '/' .. w:sub(2, 2) .. '%f[%W]') then return b end
+  end
+  return nil
+end
+local function bearing(a, b)
+  local dx = (b.lon - a.lon) * math.cos(math.rad((a.lat + b.lat) / 2)) * 111320
+  local dy = (b.lat - a.lat) * 110540
+  return math.deg(math.atan2(dx, dy)) % 360, math.sqrt(dx * dx + dy * dy)
+end
+local function angleDiff(a, b) local d = math.abs(a - b) % 360 return d > 180 and 360 - d or d end
+local function oneDirection(stops)
+  local n, tagged = #stops, 0
+  local dir = {}
+  for i, st in ipairs(stops) do dir[i] = stopDirection(st.name) if dir[i] then tagged = tagged + 1 end end
+  if tagged < 2 or n < 4 then return stops, 0 end
+  local drop = {}
+  for i = 1, n do
+    if dir[i] then
+      local a, b = stops[math.max(1, i - 2)], stops[math.min(n, i + 2)]
+      local brg, len = bearing(a, b)
+      if len > 100 and angleDiff(brg, dir[i]) > 120 then drop[i] = true end
+    end
+  end
+  local out = {}
+  for i, st in ipairs(stops) do if not drop[i] then out[#out + 1] = st end end
+  if #out < 2 or #out < n * 0.4 then return stops, 0 end -- not a both-directions list after all: keep it as mapped
+  return out, n - #out
+end
+M._oneDirection, M._stopDirection = oneDirection, stopDirection -- tests
+
 function M.setNearby(name, lines, info)
   for i = #cityOrder, 1, -1 do if cityOrder[i] == M.NEARBY then table.remove(cityOrder, i) end end
   cities[M.NEARBY] = nil
@@ -152,6 +196,8 @@ function M.setNearby(name, lines, info)
       local s = type(st) == 'table' and { name = st[1] or st.name, lat = tonumber(st[2] or st.lat), lon = tonumber(st[3] or st.lon) }
       if s and validStop(s) then table.insert(stops, s) end
     end
+    local dropped
+    stops, dropped = oneDirection(stops)
     if #stops >= 2 and l.id then
       local colour = type(l.colour) == 'string' and l.colour:match('^#%x%x%x%x?%x?%x?$') and l.colour or '#2a7fc0'
       local route = { id = (entur and 'entur:' or 'osm:') .. tostring(l.id), ref = tostring(l.ref ~= nil and l.ref ~= '' and l.ref or '?'),

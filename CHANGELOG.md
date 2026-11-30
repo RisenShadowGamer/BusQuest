@@ -2,6 +2,16 @@
 
 All notable changes to BusQuest. The full development history, with how each version was tested, is in `docs/PROJECT_PLAN.md`.
 
+## [1.10.6] - 2026-11-30
+Reported by RallyCanada9WRX and Comet.
+### Fixed
+- Lines that list the stops of both directions (for example "Simcoe NB" and "Centre SB" in Oshawa) took you down side streets to the other direction's stops and back. When stop names carry a direction (NB/SB/EB/WB, Northbound/Southbound/...), stops going against the line's direction are now left out. Lines without these words are unchanged.
+- The screen inside the bus showed "busQuest_stop_1" instead of the stop names.
+- Buses with WayLine: BusQuest's stops and WayLine's stops got out of step after the first stop, and the sign switched to "Route ..." instead of the destination. On WayLine buses, WayLine now runs the sign and screens on its own again (as before 1.10.3).
+- A line called just "Route 51B" (or "Bus", "Line", "Linje" + number) shows its destination on the sign instead of the word "Route".
+### Added
+- BusQuest Phone shows "Next: stop 3 of 40" and numbers the stops in the list.
+
 ## [1.10.5] - 2026-11-29
 ### Fixed
 - The "next stop" screen inside the bus said "End of line" during a route. BusQuest now gives the bus the stops still to come, and updates it at every stop, so the screen shows your next stop. Reported by RallyCanada9WRX.

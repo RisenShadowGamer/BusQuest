@@ -9,7 +9,7 @@ M.dependencies = { 'busQuest_tripState', 'busQuest_distance', 'busQuest_cityRout
   'busQuest_startLocations', 'busQuest_localRoutes', 'busQuest_mapAdapter', 'busQuest_regionalRoutes',
   'busQuest_helper', 'busQuest_sightseeing', 'busQuest_driverSkill', 'busQuest_tourBuses', 'busQuest_career', 'busQuest_seats' }
 
-local VERSION = '1.10.5'
+local VERSION = '1.10.6'
 local LOG = 'busQuest'
 local STATS_FILE = '/settings/busQuest/stats.json'
 local SETTINGS_FILE = '/settings/busQuest/settings.json'
@@ -2033,8 +2033,12 @@ local function signText(j)
   local function short(t)
     if type(t) ~= 'string' then return nil end
     t = t:gsub('^%s+', ''):gsub('%s+$', '')
-    if ref ~= '' then -- "403B Simcoe" -> "Simcoe"
+    if ref ~= '' then -- "403B Simcoe" -> "Simcoe"; "Route 51B", "Bus 51B", "Linje 3" -> nothing (the destination instead)
       local esc = ref:gsub('(%W)', '%%%1')
+      local low = t:lower()
+      for _, w in ipairs({ 'route', 'line', 'bus', 'linje', 'rute', 'buss', 'linie', 'ligne', 'línea', 'linea' }) do
+        if low:sub(1, #w + 1) == w .. ' ' then t = t:sub(#w + 2):gsub('^%s+', '') break end
+      end
       t = t:gsub('^' .. esc .. '%s*[%-:·]?%s*', '')
     end
     if t == '' or #t > 26 or t:find('→', 1, true) or t:find('=>', 1, true) or t:find(' - ', 1, true) or t:find(':', 1, true) then return nil end
@@ -2058,15 +2062,18 @@ local function signTasklist(j)
   for i = math.max(1, j.idx or 1), math.min(#j.stops, (j.idx or 1) + SIGN_MAX_STOPS - 1) do
     local st = j.stops[i]
     local name = tostring(st.name or ('Stop ' .. i)):gsub('%s*%(end%)$', '')
-    local trig = 'busQuest_stop_' .. i
+    local trig = name -- the cabin screen shows this one (1.10.5 showed "busQuest_stop_N")
     local p = a and st.lat and gamePos(a, st.lat, st.lon, 0)
     local pos = p and ('vec3(%.2f, %.2f, %.2f)'):format(p.x, p.y, p.z or 0) or 'nil'
     parts[#parts + 1] = ('{%q, %q, %s, triggerName = %q, stopName = %q, pos = %s}'):format(trig, name, pos, trig, name, pos)
   end
   return table.concat(parts, ', ')
 end
+-- A bus with WayLine's controller: WayLine runs its sign and screens from BusQuest's own WayLine bridge (route without
+-- positions, BusQuest's stop index). This stock event reaches WayLine too, and a list with positions made it move its
+-- stops on by itself and show "Route N" (1.10.5, reported by Comet), so on such a bus it is not sent (v1.10.6).
 local function sendSign(veh, routeID, direction, color, tasklist)
-  local lua = ("if controller and controller.onGameplayEvent then controller.onGameplayEvent('bus_setLineInfo', {routeID = %q, direction = %q%s, tasklist = {%s}}) end")
+  local lua = ("if controller and controller.onGameplayEvent and not (controller.getController and controller.getController('wayline')) then controller.onGameplayEvent('bus_setLineInfo', {routeID = %q, direction = %q%s, tasklist = {%s}}) end")
     :format(tostring(routeID or ''), tostring(direction or ''), color and (', routeColor = %q'):format(color) or '', tasklist or '')
   return pcall(function() veh:queueLuaCommand(lua) end)
 end
