@@ -2,7 +2,7 @@
   "repo": "RobinBrede/BusQuest", "kind": "companion",
   "summary": "Town search, real bus lines, towns and sights anywhere in the world for the BusQuest bus career mod.",
   "licence": "MIT", "asset": "^busquest_helper.*\\.py$",
-  "local": {"file": "C:\\Users\\YOU\\Documents\\BusQuest\\busquest_helper.py", "tag": "v1.0.4"},
+  "local": {"file": "C:\\Users\\YOU\\Documents\\BusQuest\\busquest_helper.py", "tag": "v1.0.5"},
   "options": [{"key": "port", "label": "Port", "type": "int", "default": 47830, "min": 1024, "max": 65535,
     "arg": "--port", "help": "The port BusQuest talks to."}],
   "run": {"args": [], "port": 47830, "page": "http://127.0.0.1:{port}/"}}]}

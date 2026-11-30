@@ -38,7 +38,7 @@ import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 APP = "busquest-helper"
 DEFAULT_PORT = 47830
 USER_AGENT = "BusQuest-helper/%s (BeamNG.drive bus career companion; +https://github.com)" % VERSION
@@ -62,6 +62,12 @@ def is_stop_node(tags):
     with an empty role, e.g. Durham Region Transit in Ontario; reported on Discord, helper 1.0.4)"""
     return (tags.get("highway") == "bus_stop" or tags.get("public_transport") in ("platform", "stop_position", "stop")
             or tags.get("amenity") == "bus_station")
+def is_platform(role, tags):
+    """the bus-stop sign / shelter side, as opposed to the stop position on the road"""
+    return (role in PLATFORM_ROLES or tags.get("highway") == "bus_stop" or tags.get("public_transport") == "platform"
+            or tags.get("amenity") == "shelter")
+
+
 PLACE_KINDS = {"city", "town", "village", "hamlet", "suburb", "borough", "municipality", "quarter", "locality"}
 
 
@@ -150,6 +156,7 @@ def parse_buslines(data):
     for rel in rels:
         tags = rel.get("tags", {})
         stops = []
+        kinds = []  # per stop: is its place a platform (sign / shelter)
         for m in rel.get("members", []):
             role = m.get("role") or ""
             if m.get("type") not in ("node", "way"):
@@ -166,9 +173,16 @@ def parse_buslines(data):
             if not name:
                 continue  # an unnamed stop position: its platform (next member) carries the name
             lat, lon = round(pt[0], 6), round(pt[1], 6)
+            platform = is_platform(role, pt[2])
             if stops and (stops[-1][0] == name or hav_km(stops[-1][1], stops[-1][2], lat, lon) < 0.06):
-                continue  # the same stop again (stop position + platform, or a repeated member)
+                # the same stop again (stop position + platform, or a repeated member). The platform is where the
+                # sign and the shelter stand (and the side of the road the bus stops on); the stop position can be
+                # 15-30 m away on the road, so the platform's place wins (helper 1.0.5, reported on Discord)
+                if platform and not kinds[-1]:
+                    stops[-1][1], stops[-1][2], kinds[-1] = lat, lon, True
+                continue
             stops.append([name, lat, lon])
+            kinds.append(platform)
         if len(stops) < 3:
             stats["fewNamedStops"] += 1
             continue
@@ -416,7 +430,7 @@ class App:
                  'node(r.r);out body;way(r.r:"platform");out tags center;' % (s, w, n, e))
         # "v3": answers saved by older helpers are not used again (1.0.0 dropped lines with unnamed stop positions)
         # "v5" (1.0.4): areas are read again, now also routes whose stops have no role (e.g. Durham Region, Ontario)
-        r = self.store.get("buslines", "v5_%d_%d" % (r0, c0), lambda: self._buslines_work(query, lat, lon, (s, w, n, e)))
+        r = self.store.get("buslines", "v6_%d_%d" % (r0, c0), lambda: self._buslines_work(query, lat, lon, (s, w, n, e)))
         d = r.get("data") or {}
         lines = d.get("lines", []) if isinstance(d, dict) else d
         # nearest lines first (by their nearest stop)

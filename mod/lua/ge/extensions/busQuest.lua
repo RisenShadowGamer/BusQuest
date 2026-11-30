@@ -9,7 +9,7 @@ M.dependencies = { 'busQuest_tripState', 'busQuest_distance', 'busQuest_cityRout
   'busQuest_startLocations', 'busQuest_localRoutes', 'busQuest_mapAdapter', 'busQuest_regionalRoutes',
   'busQuest_helper', 'busQuest_sightseeing', 'busQuest_driverSkill', 'busQuest_tourBuses', 'busQuest_career', 'busQuest_seats' }
 
-local VERSION = '1.10.6'
+local VERSION = '1.10.7'
 local LOG = 'busQuest'
 local STATS_FILE = '/settings/busQuest/stats.json'
 local SETTINGS_FILE = '/settings/busQuest/settings.json'
