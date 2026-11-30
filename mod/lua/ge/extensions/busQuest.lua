@@ -9,7 +9,7 @@ M.dependencies = { 'busQuest_tripState', 'busQuest_distance', 'busQuest_cityRout
   'busQuest_startLocations', 'busQuest_localRoutes', 'busQuest_mapAdapter', 'busQuest_regionalRoutes',
   'busQuest_helper', 'busQuest_sightseeing', 'busQuest_driverSkill', 'busQuest_tourBuses', 'busQuest_career', 'busQuest_seats' }
 
-local VERSION = '1.10.7'
+local VERSION = '1.10.8'
 local LOG = 'busQuest'
 local STATS_FILE = '/settings/busQuest/stats.json'
 local SETTINGS_FILE = '/settings/busQuest/settings.json'
@@ -498,6 +498,11 @@ end
 -- ---------------------------------------------------------------- job control
 local function setGps(a, stop)
   if a and a.gpsSet and stop then pcall(a.gpsSet, stop.lat, stop.lon, stop.name) end
+  -- turn-around heads-up (v1.10.8): checked once the bus is moving away from the stop it just left
+  if job and stop and job.stops and job.stops[job.idx] == stop then
+    local prev = job.stops[job.idx - 1]
+    job.turnCheck = { idx = job.idx, t = 0, endOfLine = prev and prev.turnAfter or false }
+  end
 end
 
 -- job from a City Bus plan (busQuest_cityRoutes.buildPlan)
@@ -2119,8 +2124,46 @@ clearWayline = function()
   job.wlBus = nil
 end
 
+-- A heads-up when BusQuest needs you to turn around: at the end of the line (the trip goes on in the other direction),
+-- or when the next stop is behind you once you drive off (reported by RallyCanada9WRX: no warning before a U-turn).
+-- Behind = more than 120 degrees off the way the bus points, more than 80 m away, checked while moving within
+-- the first 45 s after leaving a stop; once per stop.
+local function checkTurn(dt)
+  local tc = job.turnCheck
+  if not tc or tc.done or tc.idx ~= job.idx or job.mode == 'challenge' then return end
+  tc.t = tc.t + dt
+  if tc.t < 1.5 then return end -- after the "Doors closed / drive to" message
+  local stop = job.stops[job.idx]
+  if tc.endOfLine then
+    tc.done = true
+    msg(('End of the line. The trip goes on in the other direction (towards %s): turn around when it is safe. Next stop: %s.')
+      :format(tostring(stop.headsign or (job.route and job.route.destination) or stop.name), stop.name), 7, 'route')
+    return
+  end
+  if tc.t > 45 then tc.done = true return end
+  if job.doorsOpen or (job.dist or 0) < 80 then return end
+  local veh = playerVeh()
+  local a = api()
+  if not veh or not a then return end
+  local okV, vel = pcall(function() return veh:getVelocity() end)
+  if not okV or not vel or vel:length() < 3 then return end
+  local okD, fwd = pcall(function() return veh:getDirectionVector() end)
+  local sp = gamePos(a, stop.lat, stop.lon, 0)
+  if not okD or not fwd or not sp then return end
+  local vp = veh:getPosition()
+  local tx, ty = sp.x - vp.x, sp.y - vp.y
+  local tl, fl = math.sqrt(tx * tx + ty * ty), math.sqrt(fwd.x * fwd.x + fwd.y * fwd.y)
+  if tl < 1 or fl < 1e-3 then return end
+  tc.done = true
+  if (tx * fwd.x + ty * fwd.y) / (tl * fl) < -0.5 then
+    msg(('Heads-up: the next stop, %s, is behind you. Turn around when it is safe.'):format(stop.name), 6, 'warn')
+  end
+end
+M._checkTurn = function(dt) return checkTurn(dt) end -- tests
+
 local function sampleData(dt)
   if not job or job.phase ~= 'driving' then return end
+  pcall(checkTurn, dt)
   pcall(syncSign, dt)    -- before WayLine: WayLine also hears bus_setLineInfo, then gets its own stop index
   pcall(syncWayline, dt)
   sampleDamage(dt)

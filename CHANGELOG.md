@@ -2,6 +2,10 @@
 
 All notable changes to BusQuest. The full development history, with how each version was tested, is in `docs/PROJECT_PLAN.md`.
 
+## [1.10.8] - 2026-11-30
+### Added
+- Turn-around heads-up. When the next stop is behind you as you drive off, BusQuest says so ("Heads-up: the next stop, ..., is behind you. Turn around when it is safe."). At the end of the line, when a longer trip goes on in the other direction, it tells you before you leave the last stop's direction. Suggested by RallyCanada9WRX.
+
 ## [1.10.7] - 2026-11-30 (BusQuest helper 1.0.5)
 ### Fixed
 - The green stop zone could be 15–30 m (50–100 ft) away from the bus shelter. In OpenStreetMap a stop often has two points: the stop position on the road and the platform where the sign and shelter stand. The helper kept the road point; helper 1.0.5 uses the platform, so the zone is at the shelter and on the side of the road it stands on. Update the helper (replace busquest_helper.py and restart it in BeamNG.Earth's Add-ons); the phone reminds you. Reported by RallyCanada9WRX.

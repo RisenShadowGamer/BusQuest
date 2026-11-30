@@ -364,9 +364,11 @@ function M.buildPlan(cityId, routeId, targetKm, startIdx)
         local d = dj * ROAD_FACTOR
         if overshoots(dist, d) then break end
         dist = dist + d
+        stops[#stops].turnAfter = true -- end of the line: the phone says so when you leave it (v1.10.8)
         push(back.stops[j], back, d)
       else
         stops[#stops].headsign = back.destination -- same stop, bus now shows the new destination
+        stops[#stops].turnAfter = true
       end
     end
   end
